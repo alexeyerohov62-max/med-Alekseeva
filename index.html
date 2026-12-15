@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Медицинский центр доктора Алексеевой С.Р. — Стоматология и косметология в Москве</title>
+<meta name="description" content="Современная стоматология и косметология у Комсомольской площади. Опыт более 25 лет, лечение без боли. Запись онлайн.">
+<style>
+/* ===== БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС ===== */
+:root {
+  --teal: #0d7377;
+  --teal-dark: #0a5a5d;
+  --mint: #e8f5f5;
+  --white: #ffffff;
+  --text: #14211f;
+  --text-soft: #334543;
+  --border: #cfe6e5;
+  --shadow: 0 8px 24px rgba(13, 115, 119, 0.1);
+  --radius: 16px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --base-size: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: var(--base-size); }
+
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: background .2s ease, color .2s ease;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--teal); text-decoration: none; }
+button, input, select { font-family: inherit; }
+button { cursor: pointer; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.section { padding: 72px 0; scroll-margin-top: 80px; }
+
+.section-title {
+  font-size: clamp(1.45rem, 3.8vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--teal-dark);
+  margin-bottom: 14px;
+  letter-spacing: -0.4px;
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--text-soft);
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: transform .15s ease, background .2s ease, color .2s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(13, 115, 119, 0.25);
+}
+.btn-primary:hover { background: var(--teal-dark); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.btn-outline:hover { background: var(--mint); }
+
+/* ===== ПАНЕЛЬ ДЛЯ СЛАБОВИДЯЩИХ ===== */
+.a11y-bar {
+  display: none;
+  background: #111;
+  color: #fff;
+  border-bottom: 2px solid #ffd400;
+  padding: 10px 0;
+  font-size: 14px !important;
+}
+body.a11y .a11y-bar { display: block; }
+.a11y-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.a11y-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.a11y-group span { font-weight: 700; margin-right: 4px; color: #fff !important; }
+.a11y-opt {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #ffd400;
+  background: #000;
+  color: #ffd400;
+  font-weight: 700;
+  font-size: 13px !important;
+}
+.a11y-opt.active { background: #ffd400; color: #000; }
+.a11y-opt.scheme-white { background: #fff; color: #000; border-color: #000; }
+.a11y-opt.scheme-blue { background: #9dd1ff; color: #063462; border-color: #063462; }
+
+/* ===== ШАПКА ===== */
+.header {
+  position: relative;
+  top: 0;
+  z-index: 900;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--teal-dark);
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+.logo-mark {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--teal);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+.header-nav { display: flex; align-items: center; gap: 16px; font-size: 0.86rem; font-weight: 600; }
+.header-nav a { color: var(--text); }
+.header-nav a:hover { color: var(--teal); }
+.header-phones { display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; }
+.header-phones a { font-weight: 700; color: var(--teal-dark); }
+.header-phones .tg { font-weight: 600; font-size: 0.76rem; color: var(--teal); }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn-accessibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+}
+.btn-accessibility:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+.hero {
+  background: linear-gradient(160deg, var(--mint) 0%, #f6fcfc 55%, #ffffff 100%);
+  border-bottom: 1px solid var(--border);
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  padding: 52px 0 60px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--teal-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: clamp(1.5rem, 3.8vw, 2.45rem);
+  line-height: 1.18;
+  letter-spacing: -0.6px;
+  color: var(--teal-dark);
+  margin-bottom: 14px;
+}
+.hero p.lead { font-size: 0.98rem; color: var(--text-soft); max-width: 540px; margin-bottom: 20px; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; list-style: none; }
+.hero-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 7px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.hero-points li .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.hero-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.rating-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 460px;
+}
+.rating-score { font-size: 2rem; font-weight: 800; color: var(--teal-dark); line-height: 1; }
+.rating-meta { font-size: 0.82rem; color: var(--text-soft); }
+.rating-meta strong { display: block; color: var(--text); font-size: 0.88rem; }
+.stars { color: #f2b01e; font-size: 0.95rem; letter-spacing: 2px; }
+
+.hero-side { display: flex; flex-direction: column; gap: 14px; }
+.hero-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  height: 310px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.schedule-card {
+  background: var(--teal);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.schedule-card h3 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; opacity: .9; margin-bottom: 6px; }
+.schedule-card .hours { font-size: 1.15rem; font-weight: 800; }
+.schedule-card .days { font-size: 0.84rem; opacity: .92; margin-top: 4px; }
+
+/* ===== НАПРАВЛЕНИЯ ===== */
+.directions { background: #fff; }
+.cards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.dir-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.dir-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--teal); }
+.dir-card-top { display: flex; flex-direction: column; gap: 8px; }
+.dir-icon {
+  width: 46px; height: 46px; border-radius: 12px; background: var(--mint);
+  color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.dir-card h3 { font-size: 0.98rem; font-weight: 800; color: var(--text); }
+.dir-card p { font-size: 0.83rem; color: var(--text-soft); line-height: 1.4; }
+.dir-card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 6px; }
+.service-more-link {
+  font-size: 0.82rem; font-weight: 600; color: var(--teal); text-decoration: underline;
+  background: none; border: none; padding: 0; text-align: left;
+}
+.dir-card .btn { padding: 9px 14px; font-size: 0.83rem; width: 100%; }
+
+/* ===== ВРАЧИ И ГРАФИК ===== */
+.doctors-section { background: #f8fcfc; border-top: 1px solid var(--border); }
+.doctors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.doctor-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.doctor-cab {
+  display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--teal-dark);
+  background: var(--mint); padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
+}
+.doctor-name { font-size: 1.02rem; font-weight: 800; color: var(--text); margin-bottom: 5px; }
+.doctor-role { font-size: 0.84rem; color: var(--text-soft); line-height: 1.4; }
+.doctor-card .btn { width: 100%; padding: 10px 14px; font-size: 0.84rem; }
+
+.schedule-box {
+  margin-top: 36px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.schedule-title { font-size: 1.15rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 4px; }
+.schedule-note { font-size: 0.85rem; color: var(--text-soft); }
+.scroll-hint {
+  display: none;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--mint);
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+.schedule-table-wrap { overflow-x: auto; margin-top: 12px; -webkit-overflow-scrolling: touch; }
+.schedule-table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 0.85rem; text-align: left; }
+.schedule-table th { background: var(--mint); color: var(--teal-dark); padding: 10px 12px; font-weight: 700; }
+.schedule-table td { padding: 10px 12px; border-bottom: 1px solid #e2eeec; color: var(--text); }
+.schedule-footer-link { margin-top: 14px; display: flex; justify-content: flex-end; }
+/* ===== О ГЛАВВРАЧЕ ===== */
+.chief { background: var(--mint); }
+.chief-inner { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center; }
+.chief-photo { border-radius: 20px; overflow: hidden; height: 370px; border: 1px solid var(--border); }
+.chief-photo img { width: 100%; height: 100%; object-fit: cover; }
+.chief-quote { font-size: clamp(1.35rem, 3.2vw, 1.95rem); font-weight: 800; line-height: 1.25; color: var(--teal-dark); margin-bottom: 14px; }
+.chief-text p { color: var(--text-soft); margin-bottom: 12px; font-size: 0.94rem; }
+.chief-sign { margin-top: 16px; font-weight: 800; color: var(--text); }
+.chief-sign span { display: block; font-weight: 500; font-size: 0.84rem; color: var(--text-soft); }
+/* ===== ПРЕИМУЩЕСТВА ===== */
+.advantages { background: #fff; }
+.adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.adv-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 20px; }
+.adv-icon {
+width: 48px; height: 48px; border-radius: 14px; background: var(--mint);
+color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 12px;
+}
+.adv-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 6px; }
+.adv-card p { font-size: 0.86rem; color: var(--text-soft); }
+/* ===== КОНТАКТЫ И УМНАЯ КАРТА ===== */
+.contacts { background: var(--mint); }
+.contacts-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch; }
+.contact-list { display: flex; flex-direction: column; gap: 14px; }
+.contact-item { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+.contact-item .label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--teal); margin-bottom: 3px; }
+.contact-item .value { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+.contact-item .value a { color: var(--teal-dark); }
+.contact-item .note { font-size: 0.82rem; color: var(--text-soft); margin-top: 3px; }
+.map-box {
+position: relative;
+border: 1px solid var(--border);
+border-radius: var(--radius);
+overflow: hidden;
+height: 330px;
+background: #fff;
+}
+.map-shield {
+display: none;
+position: absolute;
+inset: 0;
+background: rgba(10, 43, 45, 0.18);
+z-index: 5;
+align-items: flex-end;
+justify-content: center;
+padding: 16px;
+}
+.map-shield span {
+background: rgba(255, 255, 255, 0.95);
+color: var(--teal-dark);
+font-size: 0.82rem;
+font-weight: 700;
+padding: 8px 16px;
+border-radius: 50px;
+box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
+/* ===== ПОДВАЛ ===== */
+.footer { background: #0a2b2d; color: #d7e9e8; padding: 40px 0 26px; }
+.footer-inner { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; margin-bottom: 24px; }
+.footer h4 { color: #fff; font-size: 0.96rem; margin-bottom: 10px; }
+.footer p, .footer a { font-size: 0.84rem; color: #c2dcdb; margin-bottom: 5px; }
+.footer .logo { color: #fff; margin-bottom: 10px; }
+.footer .logo .logo-mark { background: #14a3a8; }
+.footer-docs { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.doc-btn {
+display: inline-flex; align-items: center; gap: 6px; background: transparent;
+border: 1.5px solid #3f6f71; color: #d7e9e8; padding: 8px 13px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+}
+.footer-bottom {
+border-top: 1px solid #245052; padding-top: 16px; display: flex; flex-wrap: wrap;
+justify-content: space-between; gap: 8px; font-size: 0.78rem; color: #9fc2c1;
+}
+/* ===== МОДАЛЬНЫЕ ОКНА ===== */
+.modal-overlay, .service-modal {
+position: fixed;
+inset: 0;
+background: rgba(6, 30, 31, 0.65);
+backdrop-filter: blur(3px);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 16px;
+opacity: 0;
+visibility: hidden;
+transition: opacity .2s ease, visibility .2s ease;
+z-index: 2000;
+}
+.modal-overlay.open, .service-modal.active { opacity: 1; visibility: visible; }
+.modal, .service-modal__content {
+background: #fff;
+color: var(--text);
+border-radius: 20px;
+width: 100%;
+max-width: 520px;
+max-height: 90vh;
+overflow-y: auto;
+padding: 24px;
+position: relative;
+box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.modal-close, .service-modal__close {
+position: absolute; top: 12px; right: 12px; width: 34px; height: 34px;
+border-radius: 50%; border: none; background: var(--mint); color: var(--teal-dark); font-size: 18px;
+display: flex; align-items: center; justify-content: center;
+}
+.modal h3, .service-modal__title { font-size: 1.25rem; color: var(--teal-dark); margin-bottom: 6px; padding-right: 36px; }
+.modal .modal-sub, .service-modal__desc { font-size: 0.88rem; color: var(--text-soft); margin-bottom: 16px; line-height: 1.45; }
+.service-modal__subtitle { font-size: 0.95rem; color: var(--teal-dark); margin-bottom: 8px; }
+.service-modal__list { margin: 0 0 18px 18px; font-size: 0.88rem; color: var(--text); }
+.service-modal__list li { margin-bottom: 5px; }
+.service-modal__btn { width: 100%; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.form-group input, .form-group select {
+width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+font-size: 0.92rem; color: var(--text); background: #fff;
+}
+.form-group input.error { border-color: #d0453b; }
+.form-error-msg { color: #b5352c; font-size: 0.75rem; margin-top: 3px; display: none; }
+.form-error-msg.show { display: block; }
+.consent-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 14px; }
+.consent { display: flex; align-items: flex-start; gap: 8px; font-size: 0.78rem; color: var(--text-soft); line-height: 1.35; }
+.consent input { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--teal); }
+.consent a { text-decoration: underline; }
+.modal .btn-primary { width: 100%; padding: 13px; }
+.form-success { text-align: center; padding: 14px 0 4px; display: none; }
+.form-success.show { display: block; }
+.form-success .check {
+width: 58px; height: 58px; border-radius: 50%; background: var(--mint); color: var(--teal);
+font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+}
+  /* ===== 100% КОНТРАСТНЫЙ РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ ===== */
+body.a11y {
+  --bg-a11y: #000000;
+  --card-a11y: #141414;
+  --fg-a11y: #ffffff;
+  --accent-a11y: #ffd400;
+  background: var(--bg-a11y) !important;
+  color: var(--fg-a11y) !important;
+}
+body.a11y.scheme-white {
+  --bg-a11y: #ffffff;
+  --card-a11y: #f2f2f2;
+  --fg-a11y: #000000;
+  --accent-a11y: #000000;
+}
+body.a11y.scheme-blue {
+  --bg-a11y: #9dd1ff;
+  --card-a11y: #bce0ff;
+  --fg-a11y: #063462;
+  --accent-a11y: #063462;
+}
+
+body.a11y * { font-style: normal !important; letter-spacing: 0.02em; }
+
+body.a11y .header, body.a11y .hero, body.a11y .directions,
+body.a11y .doctors-section, body.a11y .chief, body.a11y .advantages,
+body.a11y .contacts, body.a11y .footer {
+  background: var(--bg-a11y) !important;
+  border-color: var(--accent-a11y) !important;
+}
+
+body.a11y h1, body.a11y h2, body.a11y h3, body.a11y h4,
+body.a11y p, body.a11y li, body.a11y span, body.a11y div,
+body.a11y label, body.a11y strong, body.a11y td, body.a11y th,
+body.a11y .doctor-name, body.a11y .doctor-role,
+body.a11y .schedule-note, body.a11y .service-modal__desc,
+body.a11y .service-modal__list li {
+  color: var(--fg-a11y) !important;
+  opacity: 1 !important;
+}
+
+body.a11y .section-title, body.a11y .hero h1, body.a11y .chief-quote,
+body.a11y .schedule-title, body.a11y .service-modal__title,
+body.a11y .service-modal__subtitle, body.a11y a,
+body.a11y .service-more-link, body.a11y .stars {
+  color: var(--accent-a11y) !important;
+  opacity: 1 !important;
+}
+
+body.a11y .dir-card, body.a11y .doctor-card, body.a11y .schedule-box,
+body.a11y .adv-card, body.a11y .contact-item, body.a11y .rating-card,
+body.a11y .hero-badge, body.a11y .hero-points li, body.a11y .schedule-card,
+body.a11y .modal, body.a11y .service-modal__content, body.a11y .map-box {
+  background: var(--card-a11y) !important;
+  border: 2px solid var(--accent-a11y) !important;
+  box-shadow: none !important;
+}
+
+body.a11y .doctor-cab, body.a11y .scroll-hint, body.a11y .map-shield span {
+
+  background: var(--bg-a11y) !important;
+  color: var(--accent-a11y) !important;
+  border: 1.5px solid var(--accent-a11y) !important;
+  opacity: 1 !important;
+}
+
+body.a11y .schedule-table th {
+  background: var(--bg-a11y) !important;
+  color: var(--accent-a11y) !important;
+  border-bottom: 2px solid var(--accent-a11y) !important;
+}
+body.a11y .schedule-table td {
+  background: var(--card-a11y) !important;
+  border-bottom: 1px solid var(--accent-a11y) !important;
+}
+  body.ally .schedule-table th,
+body.ally .schedule-table td,
+body.ally .schedule-table td strong {
+  font-size: var(--base-size, 18px) !important;
+  line-height: 1.4 !important;
+}
+
+
+body.a11y .btn-primary, body.a11y .logo-mark {
+  background: var(--accent-a11y) !important;
+  color: var(--bg-a11y) !important;
+  border-color: var(--accent-a11y) !important;
+}
+body.a11y .btn-outline, body.a11y .btn-accessibility, body.a11y .doc-btn,
+body.a11y .modal-close, body.a11y .service-modal__close {
+  background: var(--bg-a11y) !important;
+  color: var(--accent-a11y) !important;
+  border: 2px solid var(--accent-a11y) !important;
+}
+body.a11y .dir-icon, body.a11y .adv-icon {
+  background: var(--bg-a11y) !important;
+  color: var(--accent-a11y) !important;
+  border: 1px solid var(--accent-a11y) !important;
+}
+body.a11y .form-group input, body.a11y .form-group select {
+  background: var(--bg-a11y) !important;
+  color: var(--fg-a11y) !important;
+  border: 2px solid var(--accent-a11y) !important;
+}
+body.a11y.hide-images .hero-photo, body.a11y.hide-images .chief-photo { display: none !important; }
+body.a11y.hide-images .hero-inner, body.a11y.hide-images .chief-inner { grid-template-columns: 1fr !important; }
+
+/* ===== АДАПТИВ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ ===== */
+@media (max-width: 1120px) {
+  .header-nav { display: none; }
+  .cards-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 920px) {
+  .hero-inner, .chief-inner, .contacts-inner { grid-template-columns: 1fr; }
+  .adv-grid { grid-template-columns: repeat(2, 1fr); }
+  .scroll-hint { display: block; }
+  
+}
+
+@media (max-width: 680px) {
+  html { font-size: 15px; }
+    .map-shield { display: flex; }
+  .map-box.active .map-shield { display: none; }
+
+  .header { position: static; }
+  .section { padding: 42px 0; }
+  .hero-inner { padding: 28px 0 36px; gap: 24px; }
+  .hero h1 { font-size: 1.45rem; }
+  .hero p.lead { font-size: 0.92rem; margin-bottom: 16px; }
+  .hero-points li { font-size: 0.78rem; padding: 5px 11px; }
+  .hero-photo { height: 220px; }
+  .chief-photo { height: 260px; }
+  .rating-card { padding: 14px 16px; gap: 12px; }
+  .rating-score { font-size: 1.7rem; }
+  .header-actions { width: 100%; justify-content: space-between; }
+  .header-actions .btn-primary { flex: 1; padding: 10px 14px; font-size: 0.85rem; }
+  .btn-accessibility { padding: 8px 11px; font-size: 0.76rem; }
+  .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+  .adv-grid, .footer-inner, .form-row { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .modal, .service-modal__content { padding: 18px; }
+}
+</style>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="a11y-bar" id="a11yBar">
+  <div class="container a11y-bar-inner">
+    <div class="a11y-group">
+      <span>Шрифт:</span>
+      <button type="button" class="a11y-opt" data-font="15px">А-</button>
+      <button type="button" class="a11y-opt active" data-font="18px">А</button>
+      <button type="button" class="a11y-opt" data-font="22px">А+</button>
+    </div>
+    <div class="a11y-group">
+      <span>Цвет:</span>
+      <button type="button" class="a11y-opt active" data-scheme="dark">Чёрный</button>
+      <button type="button" class="a11y-opt scheme-white" data-scheme="white">Белый</button>
+      <button type="button" class="a11y-opt scheme-blue" data-scheme="blue">Синий</button>
+    </div>
+    <div class="a11y-group">
+      <button type="button" class="a11y-opt" id="toggleImagesBtn">Скрыть фото</button>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark" aria-hidden="true">+</span>
+      <span>Медицинский центр<br>доктора Алексеевой С.Р.</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Навигация">
+      <a href="#directions">Направления</a>
+      <a href="#doctors">Врачи и график</a>
+      <a href="#chief">О главвраче</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#prices">Цены</a>
+
+    </nav>
+
+    <div class="header-phones">
+      <a href="tel:+74950882131">8 (495) 088-21-31 · для звонков и СМС</a>
+      <a class="tg" href="https://t.me" target="_blank" rel="noopener">8 (985) 768-77-01 · Telegram, MAX</a>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn-accessibility" id="a11yToggle" aria-pressed="false">
+        <span aria-hidden="true">👁</span>
+        <span id="a11yLabel">Версия для слабовидящих</span>
+      </button>
+      <button type="button" class="btn btn-primary" data-open-modal>Записаться на прием</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-badge">⭐ 5.0 на Яндекс Картах · Москва</span>
+        <h1>Современная стоматология и косметология у Комсомольской площади</h1>
+        <p class="lead">
+          Более 25 лет помогаем пациентам сохранять здоровье и красоту.
+          Лечим без боли, на современном оборудовании и по актуальным протоколам.
+        </p>
+
+        <ul class="hero-points">
+          <li><span class="dot"></span> Опыт более 25 лет</li>
+          <li><span class="dot"></span> Лечение без боли</li>
+          <li><span class="dot"></span> Рейтинг 5.0 на Яндекс Картах</li>
+        </ul>
+
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary" data-open-modal>Записаться онлайн</button>
+          <a href="tel:+74950882131" class="btn btn-outline">Позвонить: 8 (495) 088-21-31</a>
+        </div>
+
+        <div class="rating-card">
+          <div class="rating-score">5.0</div>
+          <div>
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <div class="rating-meta">
+              <strong>Оценка пациентов на Яндекс Картах</strong>
+              Стоматология и косметология у Комсомольской площади
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-photo">
+          <img src="https://docpremier.ru/thumb/2/S9NI7ia4V-E8kuk9cTLvSw/800r533/d/img_9775.jpg" alt="Косметологический кабинет">
+        </div>
+        <div class="schedule-card">
+          <h3>График работы</h3>
+          <div class="hours">Вт, Ср, Чт, Сб · 10:00–21:00</div>
+          <div class="days">Приём по предварительной записи</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section directions" id="directions">
+    <div class="container">
+      <h2 class="section-title">Наши направления</h2>
+      <p class="section-sub">Полный спектр стоматологических и косметологических услуг — от профилактики до имплантации и эстетических процедур.</p>
+
+      <div class="cards-grid">
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">✨</div>
+            <h3>Косметология</h3>
+            <p>Уходовые и эстетические процедуры для здоровой и сияющей кожи.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('cosmetology')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Косметология">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">🦷</div>
+            <h3>Лечение зубов</h3>
+            <p>Терапевтическая стоматология направлена на безболезненное лечение кариеса.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('therapy')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Лечение зубов">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">💎</div>
+            <h3>Отбеливание</h3>
+            <p>Безопасное профессиональное отбеливание эмали до нескольких тонов.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('whitening')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Отбеливание">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">🩸</div>
+            <h3>Плазмолифтинг</h3>
+            <p>Восстановление тканей собственной плазмой крови пациента.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('plasmolifting')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Плазмолифтинг">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">🔩</div>
+            <h3>Имплантация</h3>
+            <p>Восстановление утраченных зубов современными имплантатами.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('implantation')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Имплантация">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">🩺</div>
+            <h3>Хирургия</h3>
+            <p>Атравматичное удаление зубов и хирургические вмешательства.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('surgery')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Хирургия">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">⚡</div>
+            <h3>Физиотерапия</h3>
+            <p>Аппаратные методики для ускорения лечения и снятия воспаления.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('physiotherapy')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Физиотерапия">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">🌿</div>
+            <h3>Пародонтология</h3>
+            <p>Лечение дёсен и профилактика заболеваний пародонта.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('periodontology')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Пародонтология">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">📐</div>
+            <h3>Ортодонтия</h3>
+            <p>Исправление прикуса брекетами и элайнерами у взрослых и детей.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('orthodontics')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Ортодонтия">Записаться</button>
+          </div>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-icon" aria-hidden="true">👑</div>
+            <h3>Ортопедия</h3>
+            <p>Коронки, виниры и протезирование для эстетики и функции зубов.</p>
+          </div>
+          <div class="dir-card-actions">
+            <button type="button" class="service-more-link" onclick="openServiceModal('orthopedics')">Подробнее об услуге</button>
+            <button type="button" class="btn btn-outline" data-open-modal data-service="Ортопедия">Записаться</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="doctors" class="section doctors-section">
+    <div class="container">
+      <h2 class="section-title">Наши специалисты</h2>
+      <p class="section-sub">Опытные врачи клиники с действующей аккредитацией. Приём ведётся по предварительной записи.</p>
+
+      <div class="doctors-grid">
+        <article class="doctor-card">
+          <div>
+            <span class="doctor-cab">Кабинет № 4</span>
+            <h3 class="doctor-name">Алексеева Сабина Рауфовна</h3>
+            <p class="doctor-role">Главный врач, к.м.н., стоматолог-терапевт, хирург, косметолог</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Алексеева Сабина Рауфовна">Записаться к врачу</button>
+        </article>
+
+        <article class="doctor-card">
+          <div>
+            <span class="doctor-cab">Кабинет № 3</span>
+            <h3 class="doctor-name">Чернов Александр Павлович</h3>
+            <p class="doctor-role">Врач стоматолог-ортопед, хирург-имплантолог</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Чернов Александр Павлович">Записаться к врачу</button>
+        </article>
+
+        <article class="doctor-card">
+          <div>
+            <span class="doctor-cab">Кабинет № 1</span>
+            <h3 class="doctor-name">Рахимова Эльмира Наилевна</h3>
+            <p class="doctor-role">К.м.н., врач стоматолог-терапевт (аккредитация до 25.03.2030)</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Рахимова Эльмира Наилевна">Записаться к врачу</button>
+        </article>
+
+        <article class="doctor-card">
+          <div>
+            <span class="doctor-cab">Кабинет № 1</span>
+            <h3 class="doctor-name">Костюченко Зинаида Константиновна</h3>
+            <p class="doctor-role">Врач стоматолог-ортодонт (аккредитация до 25.03.2030)</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Костюченко Зинаида Константиновна">Записаться к врачу</button>
+        </article>
+
+        <article class="doctor-card">
+          <div>
+            <span class="doctor-cab">Кабинет № 2</span>
+            <h3 class="doctor-name">Диханова Василиса Григорьевна</h3>
+            <p class="doctor-role">К.м.н., врач стоматолог-ортопед (аккредитация до 25.02.2030)</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Диханова Василиса Григорьевна">Записаться к врачу</button>
+        </article>
+      </div>
+
+      <div class="schedule-box">
+        <h3 class="schedule-title">График приёма врачей</h3>
+        <p class="schedule-note">Общий режим работы клиники: Вт, Ср, Чт, Сб с 10:00 до 21:00 (строго по предварительной записи).</p>
+        <div class="scroll-hint">← Листайте таблицу вправо →</div>
+        <div class="schedule-table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Каб.</th>
+                <th>Врач</th>
+                <th>С 9:00 до 15:00</th>
+                <th>С 15:00 до 21:00</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>№ 4</td>
+                <td><strong>Алексеева Сабина Рауфовна</strong></td>
+                <td>—</td>
+                <td>Вт, Ср, Чт, Сб</td>
+              </tr>
+              <tr>
+                <td>№ 3</td>
+                <td><strong>Чернов Александр Павлович</strong></td>
+                <td>—</td>
+                <td>Вт, Ср, Чт, Сб</td>
+              </tr>
+              <tr>
+                <td>№ 1</td>
+                <td><strong>Рахимова Эльмира Наилевна</strong></td>
+                <td>Вт, Чт</td>
+                <td>Вт, Чт, Сб (1 раз в мес. по графику)</td>
+              </tr>
+              <tr>
+                <td>№ 1</td>
+                <td><strong>Костюченко Зинаида Константиновна</strong></td>
+                <td>—</td>
+                <td>Ср (по чётным числам)</td>
+              </tr>
+              <tr>
+                <td>№ 2</td>
+                <td><strong>Диханова Василиса Григорьевна</strong></td>
+                <td>—</td>
+                <td>По записи</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="schedule-footer-link">
+          <button type="button" class="service-more-link" onclick="openDoc('Сведения об образовании и аккредитации специалистов')">
+            Сведения об образовании и аккредитации специалистов →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chief" id="chief">
+    <div class="container chief-inner">
+      <div class="chief-photo">
+        <img src="https://docpremier.ru/thumb/2/lvfQzhO2-909GUmbGAGsjw/800r533/d/img_9403_a_1.jpg" alt="Главный врач Алексеева С.Р.">
+      </div>
+      <div class="chief-text">
+        <h2 class="section-title chief-quote">Более 25 лет я отдала любимому делу — стоматологии и эстетической медицине</h2>
+        <p>
+          Для меня важно, чтобы каждый пациент чувствовал заботу с первых минут в клинике.
+          Я и моя команда подбираем лечение индивидуально, объясняем каждый этап и делаем всё,
+          чтобы визит к врачу был спокойным и безболезненным.
+        </p>
+        <p>
+          Мы используем современные методы диагностики и лечения, стерильные материалы и
+          оборудование, а главное — бережно относимся к вашему времени и здоровью.
+        </p>
+        <div class="chief-sign">
+          Алексеева Сабина Рауфовна
+          <span>Главный врач, к.м.н., стоматолог, физиотерапевт</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section advantages" id="advantages">
+    <div class="container">
+      <h2 class="section-title">Почему выбирают нас</h2>
+      <p class="section-sub">Мы создаём атмосферу доверия и комфорта, чтобы вы возвращались к нам с радостью.</p>
+
+      <div class="adv-grid">
+        <div class="adv-card">
+          <div class="adv-icon" aria-hidden="true">🏅</div>
+          <h3>Опыт более 25 лет</h3>
+          <p>Главный врач и команда с многолетней практикой в стоматологии и косметологии.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon" aria-hidden="true">😌</div>
+          <h3>Лечение без боли</h3>
+          <p>Современная анестезия и бережный подход — процедуры проходят комфортно.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon" aria-hidden="true">⭐</div>
+          <h3>Рейтинг 5.0</h3>
+          <p>Высокая оценка пациентов на Яндекс Картах — результат доверия и качества.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon" aria-hidden="true">🧼</div>
+          <h3>Стерильность и безопасность</h3>
+          <p>Строгие протоколы обработки инструментов и одноразовые материалы.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon" aria-hidden="true">📍</div>
+          <h3>Удобное расположение</h3>
+          <p>Москва, Комсомольская площадь, дом 6 — рядом с метро и удобными маршрутами.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon" aria-hidden="true">💬</div>
+          <h3>Индивидуальный подход</h3>
+          <p>Понятный план лечения, прозрачные цены и внимание к вашим пожеланиям.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contacts" id="contacts">
+    <div class="container">
+      <h2 class="section-title">Контакты</h2>
+      <p class="section-sub">Ждём вас по адресу: Москва, Комсомольская площадь, дом 6. Запишитесь удобным способом.</p>
+
+      <div class="contacts-inner">
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="label">Адрес</div>
+            <div class="value">Москва, Комсомольская площадь, дом 6</div>
+            <div class="note">Стоматология и косметология (м. Комсомольская)</div>
+          </div>
+          <div class="contact-item">
+            <div class="label">Телефоны и мессенджеры</div>
+            <div class="value"><a href="tel:+74950882131">8 (495) 088-21-31 · для звонков и СМС</a></div>
+            <div class="value"><a href="https://t.me" target="_blank" rel="noopener">8 (985) 768-77-01 · Telegram, MAX</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="label">График работы</div>
+            <div class="value">Вт, Ср, Чт, Сб · 10:00–21:00</div>
+            <div class="note">Приём по предварительной записи</div>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-modal>Записаться на прием</button>
+        </div>
+
+        <div class="map-box" id="mapBox" onclick="this.classList.add('active')">
+          <div class="map-shield"><span>👆 Нажмите на карту, чтобы двигать её</span></div>
+          <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A6c13d5f325a072844f53e6caa48dd38a8925aab2ad38f3aea3c7d31f72160d0e&amp;width=100%25&amp;height=420&amp;lang=ru_RU&amp;scroll=true"></script>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cert-section" id="certificates">
+  <div class="cert-card">
+    <div class="cert-info">
+      <span class="cert-badge">Идея для подарка</span>
+      <h2>Подарочные сертификаты</h2>
+      <p class="cert-lead">Полезный подарок для близких и друзей на стоматологические и косметологические услуги в Медицинском центре доктора Алексеевой С.Р.</p>
+
+      <div class="cert-lists">
+        <div class="cert-group">
+          <h3>На стоматологические услуги:</h3>
+          <ul>
+            <li>Консультация главного врача Алексеевой Сабины Рауфовны</li>
+            <li>Отбеливание зубов клиническим безламповым методом</li>
+            <li>Профессиональная гигиена полости рта</li>
+          </ul>
+        </div>
+
+        <div class="cert-group">
+          <h3>На косметологические услуги:</h3>
+          <ul>
+            <li>Уход за кожей лица (пилинг с молочной кислотой и альгинатная маска)</li>
+            <li>Моделирование овала лица на аппарате Scopula CaviPro (RF-лифтинг и микротоковая терапия)</li>
+          </ul>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" data-open-modal data-cert="true">Оформить сертификат</button>
+
+    </div>
+
+    <div class="cert-visual">
+      <img src="https://docpremier.ru/thumb/2/dOod6Ttuq6tDHb1o9ZJVsQ/580r450/d/sertifikat_a-6_1.jpg" alt="Подарочный сертификат">
+    </div>
+  </div>
+</section>
+
+  <section class="price-section" id="prices">
+  <h2>Прейскурант на платные услуги</h2>
+  <div class="price-search-box">
+    <input type="text" id="price-search" placeholder="Поиск по названию услуги или коду (например: пломба, чистка, 1001)...">
+  </div>
+  <div id="price-container"></div>
+</section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">+</span>
+          <span>Медицинский центр<br>доктора Алексеевой С.Р.</span>
+        </div>
+        <p>Современная стоматология и косметология у Комсомольской площади. Опыт более 25 лет, лечение без боли.</p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <p>Москва, Комсомольская площадь, дом 6</p>
+        <p><a href="tel:+74950882131">8 (495) 088-21-31 · для звонков и СМС</a></p>
+        <p><a href="https://t.me" target="_blank" rel="noopener">8 (985) 768-77-01 · Telegram, MAX</a></p>
+        <p>Вт, Ср, Чт, Сб · 10:00–21:00</p>
+      </div>
+      <div>
+        <h4>Документы</h4>
+        <div class="footer-docs">
+          <button type="button" class="doc-btn" data-doc="Лицензия на медицинскую деятельность">📄 Лицензия на медицинскую деятельность</button>
+          <button type="button" class="doc-btn" data-doc="Реквизиты ОГРН / ИНН">📄 Реквизиты ОГРН / ИНН</button>
+          <button type="button" class="doc-btn" data-doc="Политика конфиденциальности">📄 Политика конфиденциальности</button>
+        </div>
+        <button type="button" class="doc-btn" data-doc="Лечение в рассрочку 0%">Лечение в рассрочку 0%</button>
+<button type="button" class="doc-btn" data-doc="Территориальная программа госгарантий">Программа госгарантий</button>
+<button type="button" class="doc-btn" data-doc="Льготные аптеки (Приказ ДЗМ № 210)">Льготные аптеки (Приказ № 210)</button>
+<button type="button" class="doc-btn" data-doc="Независимая оценка качества (Анкетирование)">Анкетирование пациентов</button>
+<a href="https://minzdrav.gov.ru" target="_blank" rel="noopener" class="doc-btn" style="text-decoration:none; text-align:left;">Рубрикатор клинических рекомендаций ↗</a>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Медицинский центр доктора Алексеевой С.Р., Москва</span>
+      <span>Имеются противопоказания. Необходима консультация специалиста.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="serviceModal" class="service-modal" onclick="closeServiceModal(event)">
+  <div class="service-modal__content">
+    <button type="button" class="service-modal__close" onclick="forceCloseServiceModal()">&times;</button>
+    <h3 id="modalServiceTitle" class="service-modal__title"></h3>
+    <p id="modalServiceDesc" class="service-modal__desc"></p>
+    <h4 class="service-modal__subtitle">Основные процедуры и направления:</h4>
+    <ul id="modalServiceList" class="service-modal__list"></ul>
+    <button type="button" class="btn btn-primary service-modal__btn" data-open-modal="" onclick="bookFromServiceModal()">Записаться на консультацию</button>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть окно">✕</button>
+
+    <div id="bookingFormWrap">
+      <h3 id="bookingTitle">Записаться на прием</h3>
+      <p class="modal-sub">Оставьте свои данные — администратор свяжется с вами для подтверждения записи.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="clientName">Ваше имя *</label>
+            <input type="text" id="clientName" name="name" placeholder="Например, Анна" autocomplete="name" required>
+            <div class="form-error-msg" id="nameError">Укажите ваше имя.</div>
+          </div>
+          <div class="form-group">
+            <label for="clientPhone">Телефон *</label>
+            <input type="tel" id="clientPhone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+            <div class="form-error-msg" id="phoneError">Введите корректный номер.</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="clientService">Направление / услуга</label>
+            <select id="clientService" name="service">
+              <option value="">Не выбрано</option>
+              <option value="Косметология">Косметология</option>
+              <option value="Лечение зубов">Лечение зубов</option>
+              <option value="Отбеливание">Отбеливание</option>
+              <option value="Плазмолифтинг">Плазмолифтинг</option>
+              <option value="Имплантация">Имплантация</option>
+              <option value="Хирургия">Хирургия</option>
+              <option value="Физиотерапия">Физиотерапия</option>
+              <option value="Пародонтология">Пародонтология</option>
+              <option value="Ортодонтия">Ортодонтия</option>
+              <option value="Ортопедия">Ортопедия</option>
+              <option value="Консультация / осмотр">Консультация / осмотр</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="clientDoctor">Специалист (врач)</label>
+            <select id="clientDoctor" name="doctor">
+              <option value="">Любой свободный врач</option>
+              <option value="Алексеева Сабина Рауфовна">Алексеева С.Р. (Главврач)</option>
+              <option value="Чернов Александр Павлович">Чернов А.П. (Ортопед, имплантолог)</option>
+              <option value="Рахимова Эльмира Наилевна">Рахимова Э.Н. (Терапевт)</option>
+              <option value="Костюченко Зинаида Константиновна">Костюченко З.К. (Ортодонт)</option>
+              <option value="Диханова Василиса Григорьевна">Диханова В.Г. (Ортопед)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="clientDate">Желаемая дата</label>
+            <input type="date" id="clientDate" name="date">
+          </div>
+          <div class="form-group">
+            <label for="clientTime">Удобное время</label>
+            <select id="clientTime" name="time">
+              <option value="Любое время (10:00–21:00)">Любое время (10:00–21:00)</option>
+              <option value="Утро (10:00–13:00)">Утро (10:00–13:00)</option>
+              <option value="День (13:00–17:00)">День (13:00–17:00)</option>
+
+              <option value="Вечер (17:00–21:00)">Вечер (17:00–21:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="clientConsentData" required>
+          <span>Я даю согласие на обработку моих персональных данных.</span>
+        </label>
+        <div class="form-error-msg" id="consentDataError">Необходимо дать согласие на обработку данных.</div>
+
+        <label class="consent">
+          <input type="checkbox" id="clientConsentPolicy" required>
+          <span>Я ознакомлен(а) с <a href="#" onclick="openDoc('Политика конфиденциальности'); return false;">политикой конфиденциальности</a>.</span>
+        </label>
+        <div class="form-error-msg" id="consentPolicyError">Необходимо подтвердить ознакомление с политикой.</div>
+
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+      </form>
+    </div>
+
+    <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+      <div class="check" aria-hidden="true">✓</div>
+      <h4>Спасибо! Заявка отправлена</h4>
+      <p>Мы получили вашу заявку и свяжемся с вами в ближайшее время для подтверждения записи.</p>
+      <button type="button" class="btn btn-outline" id="successClose" style="margin-top:16px;">Хорошо</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="docModalClose" aria-label="Закрыть окно">✕</button>
+    <h3 id="docTitle">Документ</h3>
+    <div class="modal-sub" id="docText"></div>
+    <button type="button" class="btn btn-outline" id="docOk" style="width:100%;">Понятно</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

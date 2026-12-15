@@ -1,0 +1,480 @@
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+.price-section {
+  max-width: 960px;
+  margin: 50px auto;
+  padding: 0 15px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+}
+
+.price-search-box {
+  margin-bottom: 20px;
+}
+
+#price-search {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 15px;
+  border: 1.5px solid #b8d8d6;
+  border-radius: 10px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#price-search:focus {
+  border-color: #2c7a7b;
+  box-shadow: 0 0 0 3px rgba(44, 122, 123, 0.15);
+}
+
+.price-category {
+  border-bottom: 1px solid #d1e3e2;
+}
+
+.price-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 16px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2c7a7b;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s;
+  font-kerning: none;
+letter-spacing: 0.02em;
+
+}
+
+.price-header:hover {
+  background: #f0f9f8;
+}
+
+.price-arrow {
+  transition: transform 0.3s ease;
+  font-size: 14px;
+  color: #2c7a7b;
+}
+
+.price-category.active .price-arrow {
+  transform: rotate(90deg);
+}
+
+.price-content {
+  display: none;
+  padding: 8px 0 20px;
+}
+
+.price-category.active .price-content {
+  display: block;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2eceb;
+}
+
+.price-table th {
+  background: #2c7a7b;
+  color: #ffffff;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.price-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eef4f3;
+  font-size: 14px;
+  color: #1f2937;
+  line-height: 1.45;
+}
+
+.price-subhead td {
+  background: #e6f4f1;
+  font-weight: 700;
+  text-align: center;
+  color: #1d4e4f;
+  letter-spacing: 0.5px;
+}
+
+.code-col {
+  width: 65px;
+  font-weight: bold;
+  text-align: center;
+  color: #2c7a7b;
+  background: #f2f9f8;
+}
+
+.cost-col {
+  width: 115px;
+  font-weight: bold;
+  text-align: right;
+  white-space: nowrap;
+  color: #111827;
+}
+.cert-section {
+  max-width: 960px;
+  margin: 50px auto;
+  padding: 0 15px;
+}
+
+.cert-card {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+  background: linear-gradient(135deg, #f2f9f8 0%, #ffffff 100%);
+  border: 1px solid #cce3e1;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 6px 20px rgba(44, 122, 123, 0.06);
+}
+
+.cert-badge {
+  display: inline-block;
+  background: #e0f2f1;
+  color: #2c7a7b;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.cert-info h2 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  color: #1f2937;
+}
+
+.cert-lead {
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.cert-group {
+  margin-bottom: 16px;
+}
+
+.cert-group h3 {
+  font-size: 15px;
+  color: #2c7a7b;
+  margin: 0 0 8px;
+}
+
+.cert-group ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cert-visual img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+  .cert-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}
+/* Скрытие лишних полей в окне при оформлении сертификата */
+form[data-is-cert="true"] .form-group:has(select),
+form[data-is-cert="true"] .form-group:has(input[type="date"]) {
+  display: none;
+}
+/* Исправление контрастности и цветов для секций сертификатов и прайс-листа */
+#price-container,
+#price-container * {
+  color: #1e293b !important;
+}
+
+#price-container th,
+#price-container .price-cat-header,
+#price-container [style*="background"] {
+  color: #ffffff !important;
+}
+
+section:has(#price-container),
+section:has([data-cert]) {
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+}
+
+section:has([data-cert]) h2,
+section:has([data-cert]) h3,
+section:has([data-cert]) p,
+section:has([data-cert]) li,
+section:has([data-cert]) span {
+  color: #1e293b !important;
+}
+
+section:has([data-cert]) [data-cert] {
+  color: #1e293b !important;
+}
+/* Возвращаем белый текст на бирюзовой кнопке сертификата и яркость картинке */
+section:has([data-cert]) button[data-cert],
+section:has([data-cert]) .btn[data-cert],
+section:has([data-cert]) a[data-cert] {
+  color: #ffffff !important;
+}
+
+section:has([data-cert]) img {
+  opacity: 1 !important;
+  filter: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+/* =========================================================
+   ЧИСТЫЕ СТИЛИ ДЛЯ ВЕРСИИ ДЛЯ СЛАБОВИДЯЩИХ (БЕЗ БАГОВ)
+   ========================================================= */
+
+/* 1. Верхняя панель управления: фиксируем размер и контрастные кнопки */
+html body.a11y .a11y-bar,
+html body.a11y .a11y-bar * {
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+}
+
+html body.a11y .a11y-bar {
+  background: #000000 !important;
+  color: #ffea00 !important;
+}
+
+html body.a11y .a11y-bar > span,
+html body.a11y .a11y-bar label,
+html body.a11y .a11y-bar .a11y-group > span:first-child {
+  color: #ffea00 !important;
+  -webkit-text-fill-color: #ffea00 !important;
+}
+
+html body.a11y .a11y-bar button.active {
+  background: #ffea00 !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+html body.a11y .a11y-bar [data-scheme="white"] {
+  background: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+html body.a11y .a11y-bar [data-scheme="blue"] {
+  background: #9dd1ff !important;
+  color: #063462 !important;
+  -webkit-text-fill-color: #063462 !important;
+}
+
+/* 2. Сертификаты и прайс-лист — Чёрная тема */
+html body.a11y section:has([data-cert]),
+html body.a11y section:has([data-cert]) div,
+html body.a11y section:has(.price-section),
+html body.a11y div:has(> .price-section),
+html body.a11y .price-section,
+html body.a11y .price-section > div,
+html body.a11y .price-category,
+html body.a11y button.price-header,
+html body.a11y .price-content,
+html body.a11y .price-table,
+html body.a11y .price-table tr,
+html body.a11y .price-table td,
+html body.a11y .price-table th {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border-color: #ffea00 !important;
+  color: #ffea00 !important;
+  -webkit-text-fill-color: #ffea00 !important;
+  opacity: 1 !important;
+}
+
+html body.a11y section:has([data-cert]) button,
+html body.a11y section:has([data-cert]) a.btn {
+  background: #ffea00 !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* 3. Сертификаты и прайс-лист — Белая тема */
+html body.a11y.scheme-white section:has([data-cert]),
+html body.a11y.scheme-white section:has([data-cert]) div,
+html body.a11y.scheme-white section:has(.price-section),
+html body.a11y.scheme-white div:has(> .price-section),
+html body.a11y.scheme-white .price-section,
+html body.a11y.scheme-white .price-section > div,
+html body.a11y.scheme-white .price-category,
+html body.a11y.scheme-white button.price-header,
+html body.a11y.scheme-white .price-content,
+html body.a11y.scheme-white .price-table,
+html body.a11y.scheme-white .price-table tr,
+html body.a11y.scheme-white .price-table td,
+html body.a11y.scheme-white .price-table th {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+html body.a11y.scheme-white section:has([data-cert]) button,
+html body.a11y.scheme-white section:has([data-cert]) a.btn {
+  background: #000000 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 4. Сертификаты и прайс-лист — Синяя тема */
+html body.a11y.scheme-blue section:has([data-cert]),
+html body.a11y.scheme-blue section:has([data-cert]) div,
+html body.a11y.scheme-blue section:has(.price-section),
+html body.a11y.scheme-blue div:has(> .price-section),
+html body.a11y.scheme-blue .price-section,
+html body.a11y.scheme-blue .price-section > div,
+html body.a11y.scheme-blue .price-category,
+html body.a11y.scheme-blue button.price-header,
+html body.a11y.scheme-blue .price-content,
+html body.a11y.scheme-blue .price-table,
+html body.a11y.scheme-blue .price-table tr,
+html body.a11y.scheme-blue .price-table td,
+html body.a11y.scheme-blue .price-table th {
+  background: #9dd1ff !important;
+  background-color: #9dd1ff !important;
+  border-color: #063462 !important;
+  color: #063462 !important;
+  -webkit-text-fill-color: #063462 !important;
+}
+
+html body.a11y.scheme-blue section:has([data-cert]) button,
+html body.a11y.scheme-blue section:has([data-cert]) a.btn {
+  background: #063462 !important;
+  color: #9dd1ff !important;
+  -webkit-text-fill-color: #9dd1ff !important;
+}
+
+/* 5. Аккуратный размер заголовков и таблиц на телефоне при A+ (без разрыва слов) */
+@media (max-width: 768px) {
+  html, body.a11y {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  html body.a11y h1 {
+    font-size: 26px !important;
+    line-height: 1.25 !important;
+  }
+
+  html body.a11y h2 {
+    font-size: 23px !important;
+    line-height: 1.25 !important;
+  }
+
+  html body.a11y .schedule-table th,
+  html body.a11y .schedule-table td,
+  html body.a11y .schedule-table td strong {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  html body.a11y .badge,
+  html body.a11y .pill,
+  html body.a11y .btn,
+  html body.a11y a[href^="tel:"] {
+    max-width: 100% !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+  }
+}
+/* Убираем белую полосу вокруг заголовка прайс-листа во всех темах */
+html body.a11y *:has(> .price-section),
+html body.a11y *:has(> * > .price-section) {
+  background: #000000 !important;
+  background-color: #000000 !important;
+}
+
+html body.a11y.scheme-white *:has(> .price-section),
+html body.a11y.scheme-white *:has(> * > .price-section) {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+html body.a11y.scheme-blue *:has(> .price-section),
+html body.a11y.scheme-blue *:has(> * > .price-section) {
+  background: #9dd1ff !important;
+  background-color: #9dd1ff !important;
+}
+/* Контрастный фон для плашки «Идея для подарка» и строки поиска в прайс-листе */
+html body.a11y section:has([data-cert]) [class*="badge"],
+html body.a11y section:has([data-cert]) [class*="tag"],
+html body.a11y section:has([data-cert]) [class*="pill"],
+html body.a11y .price-section input {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border: 1px solid #ffea00 !important;
+  color: #ffea00 !important;
+  -webkit-text-fill-color: #ffea00 !important;
+}
+
+html body.a11y.scheme-white .price-section input {
+  background: #ffffff !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+html body.a11y.scheme-blue .price-section input {
+  background: #9dd1ff !important;
+  border-color: #063462 !important;
+  color: #063462 !important;
+  -webkit-text-fill-color: #063462 !important;
+}
+/* Исправляем белый фон вокруг прайс-листа в чёрной теме слабовидящих */
+html body.a11y .price-section,
+html body.a11y #prices,
+html body.a11y .price-section * {
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+html body.a11y.scheme-white .price-section,
+html body.a11y.scheme-white #prices,
+html body.a11y.scheme-white .price-section * {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+html body.a11y.scheme-blue .price-section,
+html body.a11y.scheme-blue #prices,
+html body.a11y.scheme-blue .price-section * {
+  background-color: #9dd1ff !important;
+  background-image: none !important;
+}
+
+
+
+
+
+
+
