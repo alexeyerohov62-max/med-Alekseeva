@@ -36,27 +36,25 @@
     });
     try { if (localStorage.getItem("a11yMode") === "1") setA11y(true); } catch (e) {}
   }
+  var fontBtns = $$("[data-font]");
+  fontBtns.forEach(function (btn, index) {
+    btn.addEventListener("click", function () {
+      fontBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
 
-  $$("[data-font]").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    $$("[data-font]").forEach(function (b) { b.classList.remove("active"); });
-    btn.classList.add("active");
-    var size = btn.getAttribute("data-font");
-    document.documentElement.style.setProperty("--base-size", size);
-    document.documentElement.style.fontSize = size;
+      // Очищаем любые старые инлайн-стили, если они оставались
+      document.querySelectorAll("body *").forEach(function (el) {
+        el.style.removeProperty("font-size");
+      });
 
-    var scale = parseFloat(size) / 18;
-    document.querySelectorAll("body *:not(.ally-bar):not(.ally-bar *)").forEach(function (el) {
-      if (!el.dataset.origFontSize) {
-        el.dataset.origFontSize = window.getComputedStyle(el).fontSize;
-      }
-      var orig = parseFloat(el.dataset.origFontSize);
-      if (orig) {
-        el.style.setProperty("font-size", (orig * scale) + "px", "important");
-      }
+      document.body.classList.remove("a11y-font-sm", "a11y-font-md", "a11y-font-lg");
+      if (index === 0) document.body.classList.add("a11y-font-sm"); // A-
+      if (index === 1) document.body.classList.add("a11y-font-md"); // A
+      if (index === 2) document.body.classList.add("a11y-font-lg"); // A+
     });
   });
-});
+
+
 
 
   $$("[data-scheme]").forEach(function (btn) {
@@ -170,42 +168,66 @@
 
 
   /* 4. ВАЛИДАЦИЯ И ОТПРАВКА В TELEGRAM */
-  var nameInput = $("#clientName");
-  var consentData = $("#clientConsentData");
-  var consentPolicy = $("#clientConsentPolicy");
-  var nameError = $("#nameError");
-  var phoneError = $("#phoneError");
-  var consentDataError = $("#consentDataError");
-  var consentPolicyError = $("#consentPolicyError");
+var nameInput = $("#clientName");
+var serviceSelect = $("#clientService");
+var dateInput = $("#clientDate");
+var consentData = $("#clientConsentData");
+var consentPolicy = $("#clientConsentPolicy");
 
-  function clearErrors() {
-    if (nameError) nameError.classList.remove("show");
-    if (phoneError) phoneError.classList.remove("show");
-    if (consentDataError) consentDataError.classList.remove("show");
-    if (consentPolicyError) consentPolicyError.classList.remove("show");
-    if (nameInput) nameInput.classList.remove("error");
-    if (phoneInput) phoneInput.classList.remove("error");
-  }
+var nameError = $("#nameError");
+var phoneError = $("#phoneError");
+var serviceError = $("#serviceError");
+var dateError = $("#dateError");
+var consentDataError = $("#consentDataError");
+var consentPolicyError = $("#consentPolicyError");
 
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      clearErrors();
-      var valid = true;
+function clearErrors() {
+  if (nameError) nameError.classList.remove("show");
+  if (phoneError) phoneError.classList.remove("show");
+  if (serviceError) serviceError.classList.remove("show");
+  if (dateError) dateError.classList.remove("show");
+  if (consentDataError) consentDataError.classList.remove("show");
+  if (consentPolicyError) consentPolicyError.classList.remove("show");
+  if (nameInput) nameInput.classList.remove("error");
+  if (phoneInput) phoneInput.classList.remove("error");
+  if (serviceSelect) serviceSelect.classList.remove("error");
+  if (dateInput) dateInput.classList.remove("error");
+}
 
-      var nameVal = (nameInput ? nameInput.value : "").trim();
-      if (nameVal.length < 2) {
-        valid = false;
-        if (nameError) nameError.classList.add("show");
-        if (nameInput) nameInput.classList.add("error");
-      }
+if (bookingForm) {
+  bookingForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearErrors();
+    var valid = true;
 
-      var rawDigits = (phoneInput ? phoneInput.value : "").replace(/\D/g, "");
-      if (rawDigits.length !== 11) {
-        valid = false;
-        if (phoneError) phoneError.classList.add("show");
-        if (phoneInput) phoneInput.classList.add("error");
-      }
+    var nameVal = (nameInput ? nameInput.value : "").trim();
+    if (nameVal.length < 2) {
+      valid = false;
+      if (nameError) nameError.classList.add("show");
+      if (nameInput) nameInput.classList.add("error");
+    }
+
+    var rawDigits = (phoneInput ? phoneInput.value : "").replace(/\D/g, "");
+    if (rawDigits.length !== 11) {
+      valid = false;
+      if (phoneError) phoneError.classList.add("show");
+      if (phoneInput) phoneInput.classList.add("error");
+    }
+
+    var serviceVal = (serviceSelect ? serviceSelect.value : "").trim();
+    if (!serviceVal) {
+      valid = false;
+      if (serviceError) serviceError.classList.add("show");
+      if (serviceSelect) serviceSelect.classList.add("error");
+    }
+
+    var dateVal = (dateInput ? dateInput.value : "").trim();
+    if (!dateVal) {
+      valid = false;
+      if (dateError) dateError.classList.add("show");
+      if (dateInput) dateInput.classList.add("error");
+    }
+
 
       if (!consentData || !consentData.checked) {
         valid = false;
@@ -221,38 +243,39 @@
 
       if (bookingFormWrap) bookingFormWrap.style.display = "none";
 
-      var TG_TOKEN = "9251279142:AAHWoyHdPjbBj1LLKJJjjNQN0l2eD7TV6To";
-      var TG_CHAT_ID = "6974970246";
-      var serviceVal = serviceSelect && serviceSelect.value ? serviceSelect.value : "Не выбрана";
-      var doctorVal = doctorSelect && doctorSelect.value ? doctorSelect.value : "Любой свободный врач";
-      var dateVal = dateInput && dateInput.value ? dateInput.value.split("-").reverse().join(".") : "Не указана";
-      var timeVal = timeSelect && timeSelect.value ? timeSelect.value : "Любое время";
-      var phoneVal = phoneInput ? phoneInput.value : "";
+          var serviceVal = serviceSelect && serviceSelect.value ? serviceSelect.value : "Не выбрана";
+    var doctorVal = doctorSelect && doctorSelect.value ? doctorSelect.value : "Любой свободный врач";
+    var dateVal = dateInput && dateInput.value ? dateInput.value.split("-").reverse().join(".") : "Не указана";
+    var timeVal = timeSelect && timeSelect.value ? timeSelect.value : "Любое время";
+    var phoneVal = phoneInput ? phoneInput.value : "";
 
-           var isCert = bookingForm.dataset.isCert === "true";
-      var tgText = isCert
-        ? "🎁 <b>Заявка на подарочный сертификат (Сайт)</b>\n\n" +
-          "👤 <b>Покупатель:</b> " + nameVal + "\n" +
-          "📞 <b>Телефон:</b> <code>" + phoneVal + "</code>\n\n" +
-          "💬 <a href=\"https://t.me+" + rawDigits + "\">Написать клиенту в Telegram</a>"
-        : "📋 <b>Новая запись на приём (Сайт)</b>\n\n" +
-          "👤 <b>Пациент:</b> " + nameVal + "\n" +
-          "📞 <b>Телефон:</b> <code>" + phoneVal + "</code>\n" +
-          "🦷 <b>Услуга:</b> " + serviceVal + "\n" +
-          "👨‍⚕️ <b>Врач:</b> " + doctorVal + "\n" +
-          "📅 <b>Дата:</b> " + dateVal + "\n" +
-          "⏰ <b>Время:</b> " + timeVal + "\n\n" +
-          "💬 <a href=\"https://t.me+" + rawDigits + "\">Написать пациенту в Telegram</a>";
+    var isCert = bookingForm.dataset.isCert === "true";
+    var tgText = isCert
+      ? "🎁 <b>Заявка на подарочный сертификат (Сайт)</b>\n\n" +
+        "👤 <b>Покупатель:</b> " + nameVal + "\n" +
+        "📞 <b>Телефон:</b> <code>" + phoneVal + "</code>\n\n" +
+        "💬 <a href=\"https://t.me+" + rawDigits + "\">Написать клиенту в Telegram</a>"
+      : "📋 <b>Новая запись на приём (Сайт)</b>\n\n" +
+        "👤 <b>Пациент:</b> " + nameVal + "\n" +
+        "📞 <b>Телефон:</b> <code>" + phoneVal + "</code>\n" +
+        "🩺 <b>Услуга:</b> " + serviceVal + "\n" +
+        "👨‍⚕️ <b>Врач:</b> " + doctorVal + "\n" +
+        "📅 <b>Дата:</b> " + dateVal + "\n" +
+        "⏰ <b>Время:</b> " + timeVal + "\n\n" +
+        "💬 <a href=\"https://t.me+" + rawDigits + "\">Написать пациенту в Telegram</a>";
+
+    var workerLeadUrl = "https://" + "functions.yandexcloud.net/d4eqbtetfavrf9bqpfin";
+
+    fetch(workerLeadUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: tgText })
+    });
+
 
 
             
-                      var workerBase = "https://" + "damp-truth-34f2.aleksej-erokhov.workers.dev/bot";
-    var tgUrl = workerBase + TG_TOKEN + "/sendMessage?chat_id=" + TG_CHAT_ID +
-      "&parse_mode=HTML&disable_web_page_preview=true&text=" + encodeURIComponent(tgText);
-
-    fetch(tgUrl).catch(function () {
-      new Image().src = tgUrl;
-    });
+                     
 
 
 
@@ -827,7 +850,7 @@ items: [
 ]
 },
 {
-category: "ПРОФИЛАКТИКА (2)",
+category: "ПРОФИЛАКТИКА",
 items: [
 ["5001", "А14.07.003.001 Обучение правилам гигиены полости рта и зубов с использованием ирригатора Omiotton OMIO-350", "5000 руб."],
 ["5101", "А14.07.003.002 Обучение правилам гигиены полости рта и зубов с применением монопучковой щетки «Single & sulcular»", "750 руб."],

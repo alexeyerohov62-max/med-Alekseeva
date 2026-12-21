@@ -618,6 +618,13 @@ body.a11y.hide-images .hero-inner, body.a11y.hide-images .chief-inner { grid-tem
   .hero-cta { flex-direction: column; align-items: stretch; }
   .modal, .service-modal__content { padding: 18px; }
 }
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(1) saturate(5) hue-rotate(10deg) !important;
+    opacity: 1 !important;
+    cursor: pointer !important;
+}
+
+
 </style>
   <link rel="stylesheet" href="style.css">
 
@@ -857,52 +864,74 @@ body.a11y.hide-images .hero-inner, body.a11y.hide-images .chief-inner { grid-tem
       <h2 class="section-title">Наши специалисты</h2>
       <p class="section-sub">Опытные врачи клиники с действующей аккредитацией. Приём ведётся по предварительной записи.</p>
 
-      <div class="doctors-grid">
-        <article class="doctor-card">
-          <div>
-            <span class="doctor-cab">Кабинет № 4</span>
-            <h3 class="doctor-name">Алексеева Сабина Рауфовна</h3>
-            <p class="doctor-role">Главный врач, к.м.н., стоматолог-терапевт, хирург, косметолог</p>
-          </div>
-          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Алексеева Сабина Рауфовна">Записаться к врачу</button>
-        </article>
+         <div class="doctors-grid">
+      <article class="doctor-card">
+        <img src="https://docpremier.ru/thumb/2/lvfQzhO2-909GUmbGAGsjw/800r533/d/img_9403_a_1.jpg" alt="Алексеева Сабина Рауфовна" class="doctor-photo">
+        <div>
+          <span class="doctor-cab">Кабинет № 4</span>
+          <h3 class="doctor-name">Алексеева Сабина Рауфовна</h3>
+          <p class="doctor-role">Главный врач, к.м.н., стоматолог-терапевт, хирург, косметолог</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-open-modal data-doctor="Алексеева Сабина Рауфовна">Записаться к врачу</button>
+      </article>
 
-        <article class="doctor-card">
-          <div>
-            <span class="doctor-cab">Кабинет № 3</span>
-            <h3 class="doctor-name">Чернов Александр Павлович</h3>
-            <p class="doctor-role">Врач стоматолог-ортопед, хирург-имплантолог</p>
-          </div>
-          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Чернов Александр Павлович">Записаться к врачу</button>
-        </article>
+      <article class="doctor-card">
+        <img src="https://docpremier.ru/thumb/2/sY0Oxg_HpbDz5VfvU9o3Ww/800r533/d/chernov_aleksandr.jpg" alt="Чернов Александр Павлович" class="doctor-photo">
+        <div>
+          <span class="doctor-cab">Кабинет № 3</span>
+          <h3 class="doctor-name">Чернов Александр Павлович</h3>
+          <p class="doctor-role">Врач стоматолог-ортопед, хирург-имплантолог</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-open-modal data-doctor="Чернов Александр Павлович">Записаться к врачу</button>
+      </article>
 
-        <article class="doctor-card">
-          <div>
-            <span class="doctor-cab">Кабинет № 1</span>
-            <h3 class="doctor-name">Рахимова Эльмира Наилевна</h3>
-            <p class="doctor-role">К.м.н., врач стоматолог-терапевт (аккредитация до 25.03.2030)</p>
-          </div>
-          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Рахимова Эльмира Наилевна">Записаться к врачу</button>
-        </article>
+      <article class="doctor-card">
+       <div class="doctor-photo-placeholder" aria-hidden="true">
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+    <circle cx="12" cy="7" r="4"></circle>
+  </svg>
+</div>
+ 
+        <div>
+          <span class="doctor-cab">Кабинет № 1</span>
+          <h3 class="doctor-name">Рахимова Эльмира Наилевна</h3>
+          <p class="doctor-role">К.м.н., врач стоматолог-терапевт (аккредитация до 25.03.2030)</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-open-modal data-doctor="Рахимова Эльмира Наилевна">Записаться к врачу</button>
+      </article>
+      <article class="doctor-card">
+        <div class="doctor-photo-placeholder" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="doctor-cab">Кабинет № 1</span>
+          <h3 class="doctor-name">Костюченко Зинаида Константиновна</h3>
+          <p class="doctor-role">Врач стоматолог-ортодонт (аккредитация до 25.03.2030)</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-open-modal data-doctor="Костюченко Зинаида Константиновна">Записаться к врачу</button>
+      </article>
 
-        <article class="doctor-card">
-          <div>
-            <span class="doctor-cab">Кабинет № 1</span>
-            <h3 class="doctor-name">Костюченко Зинаида Константиновна</h3>
-            <p class="doctor-role">Врач стоматолог-ортодонт (аккредитация до 25.03.2030)</p>
-          </div>
-          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Костюченко Зинаида Константиновна">Записаться к врачу</button>
-        </article>
+      <article class="doctor-card">
+        <div class="doctor-photo-placeholder" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="doctor-cab">Кабинет № 2</span>
+          <h3 class="doctor-name">Диханова Василиса Григорьевна</h3>
+          <p class="doctor-role">К.м.н., врач стоматолог-ортопед (аккредитация до 25.02.2030)</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-open-modal data-doctor="Диханова Василиса Григорьевна">Записаться к врачу</button>
+      </article>
 
-        <article class="doctor-card">
-          <div>
-            <span class="doctor-cab">Кабинет № 2</span>
-            <h3 class="doctor-name">Диханова Василиса Григорьевна</h3>
-            <p class="doctor-role">К.м.н., врач стоматолог-ортопед (аккредитация до 25.02.2030)</p>
-          </div>
-          <button type="button" class="btn btn-outline" data-open-modal data-doctor="Диханова Василиса Григорьевна">Записаться к врачу</button>
-        </article>
-      </div>
+        
+    </div>
 
       <div class="schedule-box">
         <h3 class="schedule-title">График приёма врачей</h3>
@@ -984,6 +1013,26 @@ body.a11y.hide-images .hero-inner, body.a11y.hide-images .chief-inner { grid-tem
       </div>
     </div>
   </section>
+<section id="results" class="section results-section">
+  <div class="container">
+    <h2 class="section-title">Результаты работ</h2>
+    <p class="section-sub">Примеры лечения, реставрации и профессионального отбеливания в нашей клинике.</p>
+
+    <div class="results-grid">
+      <figure class="result-card">
+        <img src="https://docpremier.ru/thumb/2/DEayunxUUC6JO_c22njwoQ/800r797/d/fullsizerender-4.jpg" alt="Реставрация зубов До и После" class="result-photo">
+        <figcaption class="result-caption">Эстетическая реставрация зубов (До / После)</figcaption>
+      </figure>
+
+      <figure class="result-card">
+        <img src="https://docpremier.ru/thumb/2/6D1owCTmhX4pAoUxhMHzkA/800r794/d/fullsizerender.jpg" alt="Результат отбеливания Opalescence Boost" class="result-photo">
+        <figcaption class="result-caption">Профессиональное отбеливание Opalescence Boost</figcaption>
+      </figure>
+
+      
+    </div>
+  </div>
+</section>
 
   <section class="section advantages" id="advantages">
     <div class="container">
@@ -1179,22 +1228,24 @@ body.a11y.hide-images .hero-inner, body.a11y.hide-images .chief-inner { grid-tem
 
         <div class="form-row">
           <div class="form-group">
-            <label for="clientService">Направление / услуга</label>
-            <select id="clientService" name="service">
-              <option value="">Не выбрано</option>
-              <option value="Косметология">Косметология</option>
-              <option value="Лечение зубов">Лечение зубов</option>
-              <option value="Отбеливание">Отбеливание</option>
-              <option value="Плазмолифтинг">Плазмолифтинг</option>
-              <option value="Имплантация">Имплантация</option>
-              <option value="Хирургия">Хирургия</option>
-              <option value="Физиотерапия">Физиотерапия</option>
-              <option value="Пародонтология">Пародонтология</option>
-              <option value="Ортодонтия">Ортодонтия</option>
-              <option value="Ортопедия">Ортопедия</option>
-              <option value="Консультация / осмотр">Консультация / осмотр</option>
-            </select>
-          </div>
+  <label for="clientService">Направление / услуга *</label>
+  <select id="clientService" name="service" required>
+    <option value="">Не выбрано</option>
+    <option value="Косметология">Косметология</option>
+    <option value="Лечение зубов">Лечение зубов</option>
+    <option value="Отбеливание">Отбеливание</option>
+    <option value="Плазмолифтинг">Плазмолифтинг</option>
+    <option value="Имплантация">Имплантация</option>
+    <option value="Хирургия">Хирургия</option>
+    <option value="Физиотерапия">Физиотерапия</option>
+    <option value="Пародонтология">Пародонтология</option>
+    <option value="Ортодонтия">Ортодонтия</option>
+    <option value="Ортопедия">Ортопедия</option>
+    <option value="Консультация / осмотр">Консультация / осмотр</option>
+  </select>
+  <div class="form-error-msg" id="serviceError">Выберите направление / услугу.</div>
+</div>
+
           <div class="form-group">
             <label for="clientDoctor">Специалист (врач)</label>
             <select id="clientDoctor" name="doctor">
@@ -1210,9 +1261,11 @@ body.a11y.hide-images .hero-inner, body.a11y.hide-images .chief-inner { grid-tem
 
         <div class="form-row">
           <div class="form-group">
-            <label for="clientDate">Желаемая дата</label>
-            <input type="date" id="clientDate" name="date">
-          </div>
+  <label for="clientDate">Желаемая дата *</label>
+  <input type="date" id="clientDate" name="date" required>
+  <div class="form-error-msg" id="dateError">Укажите желаемую дату.</div>
+</div>
+
           <div class="form-group">
             <label for="clientTime">Удобное время</label>
             <select id="clientTime" name="time">
