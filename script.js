@@ -1139,6 +1139,64 @@ window.addEventListener('hashchange', () => {
   });
   document.body.style.overflow = '';
 });
+/* 7. АВТООБНОВЛЕНИЕ ДАННЫХ С САЙТА ИЗ TELEGRAM-БОТА */
+(function () {
+  fetch("site-config.json?v=" + Date.now())
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (cfg) {
+      if (!cfg) return;
+
+      // 1. Баннер объявления / акции
+      if (cfg.banner) {
+        var banner = document.createElement("div");
+        banner.style.cssText = "background:#0f766e;color:#fff;text-align:center;padding:10px 16px;font-size:15px;font-weight:600;position:relative;z-index:999;";
+        banner.textContent = cfg.banner;
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+
+      // 2. График работы клиники
+      if (cfg.schedule) {
+        var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        var node;
+        while ((node = walk.nextNode())) {
+          if (node.nodeValue && node.nodeValue.indexOf("Вт, Ср, Чт, Сб · 10:00–21:00") !== -1) {
+            node.nodeValue = node.nodeValue.replace("Вт, Ср, Чт, Сб · 10:00–21:00", cfg.schedule);
+          }
+        }
+      }
+
+      // 3. Цены на услуги по коду
+      if (cfg.prices) {
+        document.querySelectorAll(".price-table tbody tr").forEach(function (tr) {
+          var codeCell = tr.querySelector(".code-col");
+          var costCell = tr.querySelector(".cost-col");
+          if (codeCell && costCell) {
+            var code = codeCell.textContent.trim();
+            if (cfg.prices[code]) {
+              costCell.textContent = cfg.prices[code];
+            }
+          }
+        });
+      }
+
+      // 4. График приёма врачей в таблице
+      if (cfg.doctors) {
+        document.querySelectorAll("table tbody tr").forEach(function (tr) {
+          var cells = tr.querySelectorAll("td");
+          if (cells.length >= 4) {
+            var docName = cells[1].textContent.trim();
+            Object.keys(cfg.doctors).forEach(function (surname) {
+              if (docName.toLowerCase().indexOf(surname.toLowerCase()) !== -1) {
+                cells[2].textContent = "—";
+                cells[3].textContent = cfg.doctors[surname];
+              }
+            });
+          }
+        });
+      }
+    })
+    .catch(function () {});
+})();
 
 
 
