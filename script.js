@@ -214,19 +214,22 @@ if (bookingForm) {
       if (phoneInput) phoneInput.classList.add("error");
     }
 
-    var serviceVal = (serviceSelect ? serviceSelect.value : "").trim();
-    if (!serviceVal) {
-      valid = false;
-      if (serviceError) serviceError.classList.add("show");
-      if (serviceSelect) serviceSelect.classList.add("error");
-    }
+          if (bookingForm.dataset.isCert !== "true") {
+        var serviceVal = (serviceSelect ? serviceSelect.value : "").trim();
+        if (!serviceVal) {
+          valid = false;
+          if (serviceError) serviceError.classList.add("show");
+          if (serviceSelect) serviceSelect.classList.add("error");
+        }
 
-    var dateVal = (dateInput ? dateInput.value : "").trim();
-    if (!dateVal) {
-      valid = false;
-      if (dateError) dateError.classList.add("show");
-      if (dateInput) dateInput.classList.add("error");
-    }
+        var dateVal = (dateInput ? dateInput.value : "").trim();
+        if (!dateVal) {
+          valid = false;
+          if (dateError) dateError.classList.add("show");
+          if (dateInput) dateInput.classList.add("error");
+        }
+      }
+
 
 
       if (!consentData || !consentData.checked) {
