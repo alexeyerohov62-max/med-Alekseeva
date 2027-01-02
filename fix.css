@@ -1,0 +1,380 @@
+/* 1. Панель слабовидящих сверху — чёткие кнопки во всех темах */
+body.ally .ally-bar button,
+body.a11y #a11yBar button {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body.ally:not(.scheme-white):not(.scheme-blue) .ally-bar button:not(.scheme-white):not(.scheme-blue),
+body.ally:not(.scheme-white):not(.scheme-blue) #allyBar button:not(.scheme-white):not(.scheme-blue) {
+
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    -webkit-text-fill-color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue):not(.x) #allyBar button.active:not([data-scheme]),
+html body.a11y:not(.scheme-white):not(.scheme-blue):not(.x) #a11yBar button.active:not([data-scheme]) {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue):not(.x) #allyBar button[data-scheme="dark"] {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    -webkit-text-fill-color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+
+body.ally .ally-bar [data-scheme="white"],
+body.ally .ally-bar [data-scheme="light"] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+body.ally .ally-bar [data-scheme="blue"] {
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+    -webkit-text-fill-color: #063462 !important;
+    border: 2px solid #063462 !important;
+}
+
+/* 2. ЧЁРНАЯ ТЕМА */
+body.ally:not(.scheme-white):not(.scheme-blue),
+body.a11y:not(.scheme-white):not(.scheme-blue),
+body.ally:not(.scheme-white):not(.scheme-blue) *:not(.ally-bar):not(.ally-bar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal),
+body.a11y:not(.scheme-white):not(.scheme-blue) *:not(#a11yBar):not(#a11yBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+    box-shadow: none !important;
+}
+
+/* 3. БЕЛАЯ ТЕМА */
+body.ally.scheme-white,
+body.a11y.scheme-white,
+body.ally.scheme-white *:not(.ally-bar):not(.ally-bar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal),
+body.a11y.scheme-white *:not(#a11yBar):not(#a11yBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+/* 4. СИНЯЯ ТЕМА */
+body.ally.scheme-blue,
+body.a11y.scheme-blue,
+body.ally.scheme-blue *:not(.ally-bar):not(.ally-bar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal),
+body.a11y.scheme-blue *:not(#a11yBar):not(#a11yBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+    background-color: #9dd1ff !important;
+    background-image: none !important;
+    color: #063462 !important;
+    border-color: #063462 !important;
+    box-shadow: none !important;
+}
+
+/* 5. Прозрачное затемнение вокруг модальных окон */
+body.ally .modal-overlay,
+body.a11y .modal-overlay,
+body.ally .service-modal,
+body.ally .cert-modal {
+    background: rgba(0, 0, 0, 0.72) !important;
+    background-color: rgba(0, 0, 0, 0.72) !important;
+}
+
+/* 6. Отключение тряски при открытии и закрытии окон */
+html {
+    overflow-y: scroll !important;
+}
+body {
+    overflow: visible !important;
+    padding-right: 0 !important;
+}
+.modal-overlay .modal,
+.modal-overlay > div,
+.service-modal > div,
+.cert-modal > div {
+    transform: none !important;
+    transition: none !important;
+}
+/* Шапка #allyBar — светлый вид и чёткие кнопки во всех 3 темах */
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar,
+html body.ally.scheme-white:not(.x) div#allyBar,
+html body.ally.scheme-blue:not(.x) div#allyBar {
+    background: #f4f6f8 !important;
+    background-color: #f4f6f8 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar span,
+html body.ally.scheme-white:not(.x) div#allyBar span,
+html body.ally.scheme-blue:not(.x) div#allyBar span {
+    background: transparent !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+/* Обычные кнопки в шапке (A-, A, A+, Скрыть фото) */
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar button.ally-opt:not([data-scheme]),
+html body.ally.scheme-white:not(.x) div#allyBar button.ally-opt:not([data-scheme]),
+html body.ally.scheme-blue:not(.x) div#allyBar button.ally-opt:not([data-scheme]) {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+}
+
+/* Выбранный размер шрифта (активная кнопка A-, A или A+) */
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar button.ally-opt.active:not([data-scheme]),
+html body.ally.scheme-white:not(.x) div#allyBar button.ally-opt.active:not([data-scheme]),
+html body.ally.scheme-blue:not(.x) div#allyBar button.ally-opt.active:not([data-scheme]) {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #0f172a !important;
+}
+
+/* Кнопка «Чёрный» */
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar button.ally-opt[data-scheme="dark"],
+html body.ally.scheme-white:not(.x) div#allyBar button.ally-opt[data-scheme="dark"],
+html body.ally.scheme-blue:not(.x) div#allyBar button.ally-opt[data-scheme="dark"] {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    color: #ffff00 !important;
+    -webkit-text-fill-color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+/* Абсолютный приоритет для кнопок Белый и Синий */
+html html body.ally #allyBar#allyBar button.ally-opt[data-scheme="white"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #4a5568 !important;
+  -webkit-text-fill-color: #4a5568 !important;
+  border: 2px solid #4a5568 !important;
+}
+
+html html body.ally #allyBar#allyBar button.ally-opt[data-scheme="blue"] {
+  background: #9dd1ff !important;
+  background-color: #9dd1ff !important;
+  color: #063462 !important;
+  -webkit-text-fill-color: #063462 !important;
+  border: 2px solid #063462 !important;
+}
+/* Чёткие рамки в 2px для всех карточек в обычной версии */
+html body:not(.a11y):not(.ally) .card,
+html body:not(.a11y):not(.ally) .dir-card,
+html body:not(.a11y):not(.ally) .rating-card,
+html body:not(.a11y):not(.ally) .adv-card,
+html body:not(.a11y):not(.ally) .doctor-card,
+html body:not(.a11y):not(.ally) .review-card,
+html body:not(.a11y):not(.ally) .route-card,
+html body:not(.a11y):not(.ally) .result-card,
+html body:not(.a11y):not(.ally) .contact-item,
+html body:not(.a11y):not(.ally) .chief-feedback-form,
+html body:not(.a11y):not(.ally) .hero-side > div:not(.schedule-card):not(.hero-photo) {
+  background-color: #FFFFFF !important;
+  border: 2px solid #728C86 !important;
+}
+/* 1. Убираем рамку с общей левой колонки */
+html body:not(.a11y):not(.ally) #contacts .contacts-inner > div:first-child {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* 2. Делаем 3 отдельные белые карточки слева (Адрес, Телефоны, График) */
+html body:not(.a11y):not(.ally) #contacts .contacts-inner > div:first-child > div:not(:last-child) {
+  background-color: #FFFFFF !important;
+  border: 2px solid #728C86 !important;
+  border-radius: 14px !important;
+  padding: 16px 20px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 4px 12px rgba(19, 46, 42, 0.05) !important;
+}
+
+/* 3. Одна чёткая рамка для карты справа (без двойного контура) */
+html body:not(.a11y):not(.ally) #contacts [class*="map"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #728C86 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 12px rgba(19, 46, 42, 0.05) !important;
+}
+
+html body:not(.a11y):not(.ally) #contacts iframe {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* Чёткая рамка и белый фон для блока «Прейскурант на платные услуги» */
+html body:not(.a11y):not(.ally) .price-section,
+html body:not(.a11y):not(.ally) section:has(.price-section) > .container,
+html body:not(.a11y):not(.ally) #prices {
+  background-color: #FFFFFF !important;
+  border: 2px solid #728C86 !important;
+  border-radius: 16px !important;
+  padding: 28px 32px !important;
+  box-shadow: 0 4px 14px rgba(19, 46, 42, 0.05) !important;
+  box-sizing: border-box !important;
+}
+
+/* Чёткая рамка у строки поиска внутри прайс-листа */
+html body:not(.a11y):not(.ally) #price-search {
+  border: 1.5px solid #728C86 !important;
+  background-color: #F8FAFC !important;
+}
+/* Одна внешняя рамка для всей карточки «Подарочные сертификаты» */
+html body:not(.a11y):not(.ally) section:has(img[src*="cert"], img[alt*="сертификат" i], img[alt*="Сертификат" i]) > .container > div,
+html body:not(.a11y):not(.ally) .gift-card,
+html body:not(.a11y):not(.ally) .cert-card {
+  background-color: #FFFFFF !important;
+  border: 2px solid #728C86 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 14px rgba(19, 46, 42, 0.05) !important;
+}
+/* Убираем лишние внутренние рамки в блоке «Лицензии и сертификаты» */
+html body:not(.a11y):not(.ally) section:has(img[src*="lic" i], img[alt*="лиценз" i], img[alt*="Лиценз" i]) [class*="cert"] > div,
+html body:not(.a11y):not(.ally) [class*="licen"] > div,
+html body:not(.a11y):not(.ally) [class*="cert-head"],
+html body:not(.a11y):not(.ally) [class*="cert-top"],
+html body:not(.a11y):not(.ally) [class*="cert-track"],
+html body:not(.a11y):not(.ally) [class*="cert-slider"] {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Чёткая рамка 2px для блока «О клинике» (details.sout-accordion) */
+html body:not(.a11y):not(.ally) details.sout-accordion {
+  background-color: #FFFFFF !important;
+  border: 2px solid #728C86 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 14px rgba(19, 46, 42, 0.05) !important;
+}
+/* Убираем рамку со всех вложенных элементов внутри заголовка «Лицензии и сертификаты» (кроме круглых кнопок) */
+html body:not(.a11y):not(.ally) .certs-header,
+html body:not(.a11y):not(.ally) .certs-header *:not(button) {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+
+/* 2. Делаем более тёмный, спокойный фон под документами и единую рамку */
+html body:not(.a11y):not(.ally) #certsTrack.certs-track {
+  background-color: #DCE5E2 !important;
+  border: 2px solid #728C86 !important;
+  border-radius: 16px !important;
+  padding: 18px !important;
+  box-shadow: inset 0 2px 6px rgba(19, 46, 42, 0.06) !important;
+}
+
+/* 3. Каждая карточка документа — чисто-белая с аккуратной рамкой */
+html body:not(.a11y):not(.ally) #certsTrack .cert-card {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #728C86 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 10px rgba(19, 46, 42, 0.08) !important;
+}
+/* Делаем текст в блоке «Обратная связь с главным врачом» более чётким */
+html body:not(.a11y):not(.ally) section:last-of-type p {
+  color: #162623 !important;
+}
+/* Чёткая рамка 2px и белый фон для блока «График приёма врачей» */
+html body:not(.a11y):not(.ally) #doctors .container > div:has(table),
+html body:not(.a11y):not(.ally) .doctors-section .container > div:has(table) {
+  background-color: #FFFFFF !important;
+  border: 2px solid #728C86 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 14px rgba(19, 46, 42, 0.05) !important;
+  box-sizing: border-box !important;
+}
+/* Белая подложка под логотипами в шапке и в подвале для версии для слабовидящих */
+body.a11y header img[src*="logo" i],
+body.ally header img[src*="logo" i],
+body.a11y footer img[src*="logo" i],
+body.ally footer img[src*="logo" i],
+body.a11y .footer img[src*="logo" i],
+body.ally .footer img[src*="logo" i],
+body.a11y .logo img,
+body.ally .logo img {
+  background-color: #FFFFFF !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+}
+/* Исправляем цвет текста на кнопках «Белый» и «Синий» в тёмной схеме */
+html body.ally:not(.scheme-white):not(.scheme-blue) #allyBar button.ally-opt.scheme-white,
+html body.ally:not(.scheme-white):not(.scheme-blue) #allyBar button.ally-opt[data-scheme="white"] {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) #allyBar button.ally-opt.scheme-blue,
+html body.ally:not(.scheme-white):not(.scheme-blue) #allyBar button.ally-opt[data-scheme="blue"] {
+  background: #9DD1FF !important;
+  background-color: #9DD1FF !important;
+  color: #063462 !important;
+  -webkit-text-fill-color: #063462 !important;
+  border: 2px solid #063462 !important;
+}
+/* Убираем рамку по краям экрана и делаем чистое тёмное затемнение для #certModal */
+html body:not(.a11y):not(.ally) #certModal {
+  background: rgba(12, 24, 22, 0.85) !important;
+  background-color: rgba(12, 24, 22, 0.85) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Идеально ровный центрированный крестик закрытия */
+html body:not(.a11y):not(.ally) #certModal [class*="close"] {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: transparent !important; /* скрываем неровный текстовый символ */
+  font-size: 0 !important;
+  border: none !important;
+  position: fixed !important;
+  top: 20px !important;
+  right: 24px !important;
+  padding: 0 !important;
+}
+
+/* Рисуем две идеально ровные пересекающиеся линии строго по центру круга */
+html body:not(.a11y):not(.ally) #certModal [class*="close"]::before,
+html body:not(.a11y):not(.ally) #certModal [class*="close"]::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 18px !important;
+  height: 2px !important;
+  background-color: #FFFFFF !important;
+  border-radius: 2px !important;
+}
+
+html body:not(.a11y):not(.ally) #certModal [class*="close"]::before {
+  transform: translate(-50%, -50%) rotate(45deg) !important;
+}
+
+html body:not(.a11y):not(.ally) #certModal [class*="close"]::after {
+  transform: translate(-50%, -50%) rotate(-45deg) !important;
+}

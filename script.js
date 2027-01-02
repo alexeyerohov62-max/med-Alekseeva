@@ -16,6 +16,8 @@
   if (a11yLabel) a11yLabel.textContent = on ? "Обычная версия" : "Версия для слабовидящих";
   document.documentElement.style.setProperty("--base-size", on ? "18px" : "16px");
   if (!on) {
+	  document.body.classList.remove("ally-font-sm", "ally-font-md", "ally-font-lg", "a11y-font-sm", "a11y-font-md", "a11y-font-lg");
+
     document.documentElement.style.fontSize = "";
     document.querySelectorAll("body *").forEach(function (el) {
       el.style.removeProperty("font-size");
@@ -36,7 +38,32 @@
     });
     try { if (localStorage.getItem("a11yMode") === "1") setA11y(true); } catch (e) {}
   }
-  var fontBtns = $$("[data-font]");
+    var fontBtns = $$("[data-font]");
+  fontBtns.forEach(function (btn, index) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      fontBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+
+      document.body.classList.remove("ally-font-sm", "ally-font-md", "ally-font-lg", "a11y-font-sm", "a11y-font-md", "a11y-font-lg");
+      document.body.style.removeProperty("zoom");
+      document.documentElement.style.removeProperty("font-size");
+      document.documentElement.style.setProperty("--base-size", "16px");
+
+      document.querySelectorAll("body *").forEach(function (el) {
+        el.style.removeProperty("font-size");
+      });
+
+      if (index === 0) {
+        document.body.classList.add("ally-font-sm", "a11y-font-sm");
+      } else if (index === 2) {
+        document.body.classList.add("ally-font-lg", "a11y-font-lg");
+      }
+    }, true);
+  });
+
   fontBtns.forEach(function (btn, index) {
     btn.addEventListener("click", function () {
       fontBtns.forEach(function (b) { b.classList.remove("active"); });
@@ -49,8 +76,19 @@
 
       document.body.classList.remove("a11y-font-sm", "a11y-font-md", "a11y-font-lg");
       if (index === 0) document.body.classList.add("a11y-font-sm"); // A-
-      if (index === 1) document.body.classList.add("a11y-font-md"); // A
+      
       if (index === 2) document.body.classList.add("a11y-font-lg"); // A+
+	        if (index === 1) {
+        setTimeout(function () {
+          document.documentElement.style.fontSize = "";
+          document.documentElement.style.setProperty("--base-size", "18px");
+          document.body.classList.remove("ally-font-sm", "ally-font-md", "ally-font-lg", "a11y-font-sm", "a11y-font-md", "a11y-font-lg");
+          document.querySelectorAll("body *").forEach(function (el) {
+            el.style.removeProperty("font-size");
+          });
+        }, 0);
+      }
+
     });
   });
 
@@ -1076,7 +1114,12 @@ document.addEventListener('click', (e) => {
   const form = modal.querySelector('form');
   const extraFields = modal.querySelectorAll('select, input[type="date"]');
 
-  if (openBtn.hasAttribute('data-cert')) {
+  if (openBtn.hasAttribute('data-gift')) {
+const cm = document.getElementById('certModal');
+if (cm) cm.classList.remove('active');
+
+
+
     if (titleEl) titleEl.textContent = 'Оформить подарочный сертификат';
     if (descEl) descEl.textContent = 'Оставьте свои данные — администратор свяжется с вами для оформления подарочного сертификата.';
     if (form) form.dataset.isCert = 'true';
@@ -1200,6 +1243,221 @@ window.addEventListener('hashchange', () => {
     })
     .catch(function () {});
 })();
+// Отправка формы обратной связи с главным врачом в Telegram
+document.addEventListener("DOMContentLoaded", function () {
+  var cfForm = document.getElementById("chiefFeedbackForm");
+  if (!cfForm) return;
+
+  var cfPhoneInput = document.getElementById("cfPhone");
+
+  if (cfPhoneInput) {
+    cfPhoneInput.addEventListener("input", function () {
+      var digits = cfPhoneInput.value.replace(/\D/g, "");
+      if (!digits || digits === "7") {
+        cfPhoneInput.value = "";
+        return;
+      }
+      if (digits[0] === "8" || digits[0] === "7") {
+        digits = "7" + digits.slice(1);
+      } else {
+        digits = "7" + digits;
+      }
+      digits = digits.slice(0, 11);
+
+      var formatted = "+7";
+      if (digits.length > 1) formatted += " (" + digits.slice(1, 4);
+      if (digits.length > 4) formatted += ") " + digits.slice(4, 7);
+      if (digits.length > 7) formatted += "-" + digits.slice(7, 9);
+      if (digits.length > 9) formatted += "-" + digits.slice(9, 11);
+
+      cfPhoneInput.value = formatted;
+    });
+
+    cfPhoneInput.addEventListener("focus", function () {
+      if (!cfPhoneInput.value) cfPhoneInput.value = "+7 (";
+    });
+  }
+
+  var isSubmitting = false;
+
+  cfForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    var name = document.getElementById("cfName").value.trim();
+    var phone = cfPhoneInput ? cfPhoneInput.value.trim() : "";
+    var rawDigits = phone.replace(/\D/g, "");
+
+    if (rawDigits.length < 11) {
+      alert("Пожалуйста, введите полный номер телефона из 11 цифр.");
+      if (cfPhoneInput) cfPhoneInput.focus();
+      return;
+    }
+
+    var submitBtn = cfForm.querySelector('button[type="submit"]');
+    isSubmitting = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправка...";
+    }
+
+    var email = document.getElementById("cfEmail").value.trim();
+    var topicEl = document.querySelector('input[name="cfTopic"]:checked');
+    var topic = topicEl ? topicEl.value : "Не указана";
+    var message = document.getElementById("cfMessage").value.trim();
+
+    var tgText =
+      "📩 <b>Обратная связь с главным врачом (Сайт)</b>\n\n" +
+      "👤 <b>ФИО:</b> " + name + "\n" +
+      "📞 <b>Телефон:</b> <code>" + phone + "</code>\n" +
+      "✉️ <b>E-mail:</b> " + email + "\n" +
+      "📌 <b>Тема:</b> " + topic + "\n" +
+      "💬 <b>Ситуация:</b> " + message + "\n\n" +
+      "<a href=\"https://t.me+" + rawDigits + "\">Написать клиенту в Telegram</a>";
+
+    var workerLeadUrl = "https://" + "functions.yandexcloud.net/d4eqbtetfavrf9bqpfin";
+
+    fetch(workerLeadUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: tgText })
+    }).then(function () {
+      cfForm.reset();
+      var successMsg = document.getElementById("cfSuccess");
+      if (successMsg) successMsg.style.display = "block";
+    }).finally(function () {
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить";
+      }
+    });
+  });
+});
+// === МАКСИМАЛЬНЫЕ ПРЕМИАЛЬНЫЕ ЭФФЕКТЫ И АНИМАЦИИ ===
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. Полоса прогресса прокрутки вверху и кнопка «Наверх»
+  var progressBar = document.createElement("div");
+  progressBar.className = "scroll-progress-bar";
+  document.body.appendChild(progressBar);
+
+  var topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "back-to-top";
+  topBtn.setAttribute("aria-label", "Наверх");
+  topBtn.innerHTML = "&#8593;";
+  document.body.appendChild(topBtn);
+
+  topBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  var header = document.querySelector(".header");
+  window.addEventListener("scroll", function () {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + "%";
+
+    if (header) {
+      if (scrollTop > 20) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+    }
+
+    if (scrollTop > 450) topBtn.classList.add("show");
+    else topBtn.classList.remove("show");
+  });
+
+  // 2. Компактная карусель для отзывов со стрелками
+  var reviewsList = document.querySelector(".reviews-list");
+  if (reviewsList && reviewsList.children.length > 1) {
+    reviewsList.classList.add("is-slider");
+    var wrap = document.createElement("div");
+    wrap.className = "reviews-slider-wrap";
+
+    var nav = document.createElement("div");
+    nav.className = "reviews-nav";
+    nav.innerHTML =
+      '<button type="button" class="rev-arrow" aria-label="Назад">&#8592;</button>' +
+      '<button type="button" class="rev-arrow" aria-label="Вперёд">&#8594;</button>';
+
+    reviewsList.parentNode.insertBefore(wrap, reviewsList);
+    wrap.appendChild(nav);
+    wrap.appendChild(reviewsList);
+
+    var arrows = nav.querySelectorAll(".rev-arrow");
+    arrows[0].addEventListener("click", function () {
+      reviewsList.scrollBy({ left: -420, behavior: "smooth" });
+    });
+    arrows[1].addEventListener("click", function () {
+      reviewsList.scrollBy({ left: 420, behavior: "smooth" });
+    });
+  }
+
+  // 3. Каскадное повторяющееся всплытие блоков (волна по очереди)
+  var targets = document.querySelectorAll(
+    ".section-title, .adv-card, .doctor-card, .result-card, .route-card, .chief-feedback-form, .contacts-inner, .chief-inner"
+  );
+  targets.forEach(function (el, index) {
+    el.classList.add("reveal-item");
+    el.style.transitionDelay = ((index % 3) * 0.1) + "s";
+  });
+
+    if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          } else if (entry.boundingClientRect.top > window.innerHeight || entry.boundingClientRect.bottom < 0) {
+            entry.target.classList.remove("is-visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    targets.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+});
+function fixAllyButtons() {
+  const whiteBtn = document.querySelector('#allyBar button[data-scheme="white"]');
+  const blueBtn = document.querySelector('#allyBar button[data-scheme="blue"]');
+  if (whiteBtn) {
+    whiteBtn.style.setProperty('background', '#ffffff', 'important');
+    whiteBtn.style.setProperty('color', '#4a5568', 'important');
+    whiteBtn.style.setProperty('-webkit-text-fill-color', '#4a5568', 'important');
+    whiteBtn.style.setProperty('border', '2px solid #4a5568', 'important');
+  }
+  if (blueBtn) {
+    blueBtn.style.setProperty('background', '#9dd1ff', 'important');
+    blueBtn.style.setProperty('color', '#063462', 'important');
+    blueBtn.style.setProperty('-webkit-text-fill-color', '#063462', 'important');
+    blueBtn.style.setProperty('border', '2px solid #063462', 'important');
+  }
+}
+document.addEventListener('DOMContentLoaded', fixAllyButtons);
+document.addEventListener('click', () => setTimeout(fixAllyButtons, 10));
+fixAllyButtons();
+// Постоянно сохраняем текущую позицию прокрутки (не сбрасывается при частых F5)
+let scrollSaveTimer;
+window.addEventListener('scroll', () => {
+  clearTimeout(scrollSaveTimer);
+  scrollSaveTimer = setTimeout(() => {
+    if (window.scrollY > 0) {
+      sessionStorage.setItem('scrollPos', window.scrollY);
+    } else if (document.readyState === 'complete') {
+      sessionStorage.setItem('scrollPos', '0');
+    }
+  }, 50);
+}, { passive: true });
+
 
 
 

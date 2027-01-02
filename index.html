@@ -7,19 +7,27 @@
 <meta name="description" content="Современная стоматология и косметология у Комсомольской площади. Опыт более 25 лет, лечение без боли. Запись онлайн.">
 <style>
 /* ===== БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС ===== */
-:root {
-  --teal: #0d7377;
-  --teal-dark: #0a5a5d;
-  --mint: #e8f5f5;
-  --white: #ffffff;
-  --text: #14211f;
-  --text-soft: #334543;
-  --border: #cfe6e5;
-  --shadow: 0 8px 24px rgba(13, 115, 119, 0.1);
-  --radius: 16px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --base-size: 16px;
-}
+    :root {
+      --teal: #0d7377;        /* Сочный бирюзовый для кнопок (мягкий вариант: #258F88) */
+      --teal-dark: #0a5a5d;   /* Цвет кнопок при наведении */
+      --mint: #DCEBE6;        /* Светлая мята для второстепенных секций */
+      --white: #ffffff;       /* Чисто белый для карточек и форм */
+      --text: #244B49;        /* Глубокий зелёный для заголовков */
+      --text-soft: #263B39;   /* Основной тёмный текст */
+      --border: #cfe6e5;
+      --shadow: 0 8px 24px rgba(13, 115, 119, 0.08);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --base-size: 16px;
+    }
+    body:not(.ally) {
+           background: #F7F5EF !important;
+
+    }
+
+
+
+
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; font-size: var(--base-size); }
@@ -110,7 +118,7 @@ body.a11y .a11y-bar { display: block; }
 }
 .a11y-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .a11y-group span { font-weight: 700; margin-right: 4px; color: #fff !important; }
-.a11y-opt {
+.ally-opt {
   padding: 5px 10px;
   border-radius: 8px;
   border: 1.5px solid #ffd400;
@@ -119,9 +127,9 @@ body.a11y .a11y-bar { display: block; }
   font-weight: 700;
   font-size: 13px !important;
 }
-.a11y-opt.active { background: #ffd400; color: #000; }
-.a11y-opt.scheme-white { background: #fff; color: #000; border-color: #000; }
-.a11y-opt.scheme-blue { background: #9dd1ff; color: #063462; border-color: #063462; }
+.ally-opt.active { background: #ffd400; color: #000; }
+.ally-opt.scheme-white { background: #fff; color: #000; border-color: #000; }
+.ally-opt.scheme-blue { background: #9dd1ff; color: #063462; border-color: #063462; }
 
 /* ===== ШАПКА ===== */
 .header {
@@ -185,7 +193,8 @@ body.a11y .a11y-bar { display: block; }
 
 /* ===== ГЛАВНЫЙ ЭКРАН ===== */
 .hero {
-  background: linear-gradient(160deg, var(--mint) 0%, #f6fcfc 55%, #ffffff 100%);
+    background: linear-gradient(160deg, #ECECE3 0%, #F7F5EF 55%, #F7F5EF 100%);
+
   border-bottom: 1px solid var(--border);
 }
 .hero-inner {
@@ -412,7 +421,8 @@ display: inline-flex; align-items: center; gap: 6px; background: transparent;
 border: 1.5px solid #3f6f71; color: #d7e9e8; padding: 8px 13px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
 }
 .footer-bottom {
-border-top: 1px solid #245052; padding-top: 16px; display: flex; flex-wrap: wrap;
+  border-top: none; padding-top: 16px; display: flex; flex-wrap: wrap;
+
 justify-content: space-between; gap: 8px; font-size: 0.78rem; color: #9fc2c1;
 }
 /* ===== МОДАЛЬНЫЕ ОКНА ===== */
@@ -454,7 +464,8 @@ display: flex; align-items: center; justify-content: center;
 .service-modal__list { margin: 0 0 18px 18px; font-size: 0.88rem; color: var(--text); }
 .service-modal__list li { margin-bottom: 5px; }
 .service-modal__btn { width: 100%; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+
 .form-group { margin-bottom: 12px; }
 .form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
 .form-group input, .form-group select {
@@ -475,110 +486,217 @@ font-size: 0.92rem; color: var(--text); background: #fff;
 width: 58px; height: 58px; border-radius: 50%; background: var(--mint); color: var(--teal);
 font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
 }
-  /* ===== 100% КОНТРАСТНЫЙ РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ ===== */
+  /* === 100% КОНТРАСТНЫЙ РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ (ИСПРАВЛЕННЫЙ) === */
+
+/* 1. Чёрная тема (по умолчанию при включении a11y) */
 body.a11y {
-  --bg-a11y: #000000;
-  --card-a11y: #141414;
-  --fg-a11y: #ffffff;
-  --accent-a11y: #ffd400;
-  background: var(--bg-a11y) !important;
-  color: var(--fg-a11y) !important;
+    --bg-a11y: #000000;
+    --card-a11y: #000000;
+    --fg-a11y: #ffff00;
+    --accent-a11y: #ffff00;
+    background: var(--bg-a11y) !important;
+    color: var(--fg-a11y) !important;
 }
+
+/* 2. Белая тема */
 body.a11y.scheme-white {
-  --bg-a11y: #ffffff;
-  --card-a11y: #f2f2f2;
-  --fg-a11y: #000000;
-  --accent-a11y: #000000;
+    --bg-a11y: #ffffff;
+    --card-a11y: #ffffff;
+    --fg-a11y: #000000;
+    --accent-a11y: #000000;
+    background: var(--bg-a11y) !important;
+    color: var(--fg-a11y) !important;
 }
+
+/* 3. Синяя тема */
 body.a11y.scheme-blue {
-  --bg-a11y: #9dd1ff;
-  --card-a11y: #bce0ff;
-  --fg-a11y: #063462;
-  --accent-a11y: #063462;
+    --bg-a11y: #9dd1ff;
+    --card-a11y: #bce0ff;
+    --fg-a11y: #063462;
+    --accent-a11y: #063462;
+    background: var(--bg-a11y) !important;
+    color: var(--fg-a11y) !important;
 }
 
-body.a11y * { font-style: normal !important; letter-spacing: 0.02em; }
+/* 4. Единые правила для ВСЕХ 3 тем (чёрной, белой и синей) */
+body.a11y * {
+    font-style: normal !important;
+    letter-spacing: 0.02em;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
 
-body.a11y .header, body.a11y .hero, body.a11y .directions,
-body.a11y .doctors-section, body.a11y .chief, body.a11y .advantages,
-body.a11y .contacts, body.a11y .footer {
-  background: var(--bg-a11y) !important;
-  border-color: var(--accent-a11y) !important;
+body.a11y .header,
+body.a11y .hero,
+body.a11y .directions,
+body.a11y .doctors-section,
+body.a11y .chief,
+body.a11y .advantages,
+body.a11y .contacts,
+body.a11y .footer {
+    background: var(--bg-a11y) !important;
+    border-color: var(--accent-a11y) !important;
 }
 
 body.a11y h1, body.a11y h2, body.a11y h3, body.a11y h4,
-body.a11y p, body.a11y li, body.a11y span, body.a11y div,
+body.a11y p, body.a11y li, body.a11y span:not(#a11yBar span), body.a11y div:not([class*="modal"]):not([id*="Modal"]),
 body.a11y label, body.a11y strong, body.a11y td, body.a11y th,
 body.a11y .doctor-name, body.a11y .doctor-role,
 body.a11y .schedule-note, body.a11y .service-modal__desc,
 body.a11y .service-modal__list li {
-  color: var(--fg-a11y) !important;
-  opacity: 1 !important;
+    color: var(--fg-a11y) !important;
+    opacity: 1 !important;
 }
 
 body.a11y .section-title, body.a11y .hero h1, body.a11y .chief-quote,
 body.a11y .schedule-title, body.a11y .service-modal__title,
 body.a11y .service-modal__subtitle, body.a11y a,
 body.a11y .service-more-link, body.a11y .stars {
-  color: var(--accent-a11y) !important;
-  opacity: 1 !important;
+    color: var(--accent-a11y) !important;
+    opacity: 1 !important;
 }
 
+/* Карточки и внутренние окна модалок (кроме обёртки сертификатов) */
 body.a11y .dir-card, body.a11y .doctor-card, body.a11y .schedule-box,
 body.a11y .adv-card, body.a11y .contact-item, body.a11y .rating-card,
-body.a11y .hero-badge, body.a11y .hero-points li, body.a11y .schedule-card,
+body.a11y .hero-badge, body.a11y .schedule-card,
 body.a11y .modal, body.a11y .service-modal__content, body.a11y .map-box {
-  background: var(--card-a11y) !important;
-  border: 2px solid var(--accent-a11y) !important;
-  box-shadow: none !important;
+    background: var(--card-a11y) !important;
+    border: 2px solid var(--accent-a11y) !important;
+    box-shadow: none !important;
+}
+
+/* Полупрозрачная подложка ЗА всеми всплывающими окнами (не белая и не глухая чёрная!) */
+body.a11y .modal-overlay,
+body.a11y .service-modal,
+body.a11y #certModal,
+body.a11y #bookingModal,
+body.a11y #docModal {
+    background: rgba(0, 0, 0, 0.78) !important;
+}
+
+/* В окне сертификатов убираем белую коробку и рамку вокруг картинки */
+body.a11y .cert-modal-wrap {
+    background: transparent !important;
+    border: none !important;
 }
 
 body.a11y .doctor-cab, body.a11y .scroll-hint, body.a11y .map-shield span {
-
-  background: var(--bg-a11y) !important;
-  color: var(--accent-a11y) !important;
-  border: 1.5px solid var(--accent-a11y) !important;
-  opacity: 1 !important;
+    background: var(--bg-a11y) !important;
+    color: var(--fg-a11y) !important;
+    border: 1.5px solid var(--accent-a11y) !important;
+    opacity: 1 !important;
 }
 
 body.a11y .schedule-table th {
-  background: var(--bg-a11y) !important;
-  color: var(--accent-a11y) !important;
-  border-bottom: 2px solid var(--accent-a11y) !important;
-}
-body.a11y .schedule-table td {
-  background: var(--card-a11y) !important;
-  border-bottom: 1px solid var(--accent-a11y) !important;
-}
-  body.ally .schedule-table th,
-body.ally .schedule-table td,
-body.ally .schedule-table td strong {
-  font-size: var(--base-size, 18px) !important;
-  line-height: 1.4 !important;
+    background: var(--bg-a11y) !important;
+    color: var(--accent-a11y) !important;
+    border-bottom: 2px solid var(--accent-a11y) !important;
 }
 
+body.a11y .schedule-table td {
+    background: var(--card-a11y) !important;
+    border-bottom: 1px solid var(--accent-a11y) !important;
+}
 
 body.a11y .btn-primary, body.a11y .logo-mark {
-  background: var(--accent-a11y) !important;
-  color: var(--bg-a11y) !important;
-  border-color: var(--accent-a11y) !important;
+    background: var(--card-a11y) !important;
+    color: var(--accent-a11y) !important;
+    border: 1.5px solid var(--accent-a11y) !important;
 }
+
+body.a11y .btn-primary:hover,
+body.a11y .btn-outline:hover,
+body.a11y .certs-btn:hover,
+body.a11y .rev-arrow:hover,
+body.a11y .cert-modal-nav:hover {
+    background: var(--accent-a11y) !important;
+    color: var(--bg-a11y) !important;
+    border-color: var(--accent-a11y) !important;
+}
+
 body.a11y .btn-outline, body.a11y .btn-accessibility, body.a11y .doc-btn,
 body.a11y .modal-close, body.a11y .service-modal__close {
-  background: var(--bg-a11y) !important;
-  color: var(--accent-a11y) !important;
-  border: 2px solid var(--accent-a11y) !important;
+    background: var(--bg-a11y) !important;
+    color: var(--accent-a11y) !important;
+    border: 2px solid var(--accent-a11y) !important;
 }
+
 body.a11y .dir-icon, body.a11y .adv-icon {
-  background: var(--bg-a11y) !important;
-  color: var(--accent-a11y) !important;
-  border: 1px solid var(--accent-a11y) !important;
+    background: var(--bg-a11y) !important;
+    color: var(--accent-a11y) !important;
+    border: 1px solid var(--accent-a11y) !important;
 }
+
 body.a11y .form-group input, body.a11y .form-group select {
-  background: var(--bg-a11y) !important;
-  color: var(--fg-a11y) !important;
-  border: 2px solid var(--accent-a11y) !important;
+    background: var(--bg-a11y) !important;
+    color: var(--fg-a11y) !important;
+    border: 2px solid var(--accent-a11y) !important;
 }
+
+/* 5. Шапка для слабовидящих #a11yBar — автоматически подстраивается под выбранную тему! */
+html body.a11y div#a11yBar {
+    background: var(--bg-a11y) !important;
+    color: var(--fg-a11y) !important;
+    border-bottom: 2px solid var(--accent-a11y) !important;
+}
+
+html body.a11y div#a11yBar span {
+    color: var(--fg-a11y) !important;
+    background: transparent !important;
+}
+
+html body.a11y div#a11yBar button.ally-opt {
+    background: var(--bg-a11y) !important;
+    color: var(--fg-a11y) !important;
+    border: 1.5px solid var(--accent-a11y) !important;
+}
+
+html body.a11y div#a11yBar button.ally-opt.active {
+    background: var(--accent-a11y) !important;
+    color: var(--bg-a11y) !important;
+    border: 1.5px solid var(--accent-a11y) !important;
+    font-weight: bold !important;
+}
+
+/* Фиксированные цвета кнопок выбора схемы в шапке */
+html body.a11y div#a11yBar button.ally-opt[data-scheme="dark"] {
+    background: #000000 !important;
+    color: #ffff00 !important;
+    border: 1.5px solid #ffff00 !important;
+}
+
+html body.a11y div#a11yBar button.ally-opt[data-scheme="white"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1.5px solid #000000 !important;
+}
+
+html body.a11y div#a11yBar button.ally-opt[data-scheme="blue"] {
+    background: #9dd1ff !important;
+    color: #063462 !important;
+    border: 1.5px solid #063462 !important;
+}
+/* Яркий читаемый логотип в чёрной теме (крест остаётся красным, буквы становятся белыми) */
+html body.ally:not(.scheme-white):not(.scheme-blue) .header .logo img {
+    filter: invert(1) hue-rotate(180deg) brightness(1.8) !important;
+}
+
+/* Чёткий чёрный текст на кнопке «Белый» и тёмно-синий на кнопке «Синий» */
+html body.ally:not(.scheme-white):not(.scheme-blue):not(.x):not(.y) div#allyBar button.ally-opt[data-scheme="white"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue):not(.x):not(.y) div#allyBar button.ally-opt[data-scheme="blue"] {
+    background: #9dd1ff !important;
+    color: #063462 !important;
+    -webkit-text-fill-color: #063462 !important;
+    border: 2px solid #063462 !important;
+}
+
 body.a11y.hide-images .hero-photo, body.a11y.hide-images .chief-photo { display: none !important; }
 body.a11y.hide-images .hero-inner, body.a11y.hide-images .chief-inner { grid-template-columns: 1fr !important; }
 
@@ -623,30 +741,320 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     opacity: 1 !important;
     cursor: pointer !important;
 }
+/* Стили для секции О клинике */
+.clinic-info-section { padding: 40px 20px; max-width: 1100px; margin: 0 auto; }
+.table-responsive { overflow-x: auto; margin: 20px 0 40px; }
+.sout-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; }
+.sout-table th, .sout-table td { border: 1px solid #ccc; padding: 10px 8px; }
+.sout-table th { background-color: #f4f6f8; font-weight: 600; }
+.certs-title { margin-bottom: 20px; }
+.certs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.certs-grid img { width: 100%; height: 220px; object-fit: contain; border: 1px solid #e0e0e0; border-radius: 6px; padding: 6px; background: #fff; transition: transform 0.2s; }
+.certs-grid img:hover { transform: scale(1.03); }
+@media (max-width: 768px) { .certs-grid { grid-template-columns: repeat(2, 1fr); } }
 
+  /* Принудительный тёплый молочный фон для шапки и первого экрана */
+  body:not(.ally),
+  body:not(.ally) .header,
+  body:not(.ally) .hero {
+    background: #F7F5EF !important;
+  }
 
 </style>
   <link rel="stylesheet" href="style.css">
+  
 
+ 
+<style>
+  html body:not(.ally) footer,
+  html body:not(.ally) .footer {
+    background: #4E3E37 !important;
+    background-color: #4E3E37 !important;
+    background-image: none !important;
+    color: #E6DDD6 !important;
+    border-top: 1px solid #69544B !important;
+  }
+
+  html body:not(.ally) footer::before,
+  html body:not(.ally) footer::after {
+    display: none !important;
+  }
+    html body:not(.ally) footer .container::before,
+  html body:not(.ally) footer .container::after,
+  html body:not(.ally) footer .footer-inner::before,
+  html body:not(.ally) footer .footer-inner::after,
+  html body:not(.ally) footer .footer-docs::before,
+  html body:not(.ally) footer .footer-docs::after {
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+
+  html body:not(.ally) footer p,
+  html body:not(.ally) footer span,
+  html body:not(.ally) footer div {
+    color: #E6DDD6 !important;
+  }
+
+  html body:not(.ally) footer h3,
+  html body:not(.ally) footer h4,
+  html body:not(.ally) footer strong,
+  html body:not(.ally) footer p a {
+    color: #FFFFFF !important;
+  }
+
+          html body:not(.ally) footer .footer-inner > div:last-child,
+  html body:not(.ally) footer .container > div > div:last-child,
+  html body:not(.ally) footer .footer-docs,
+  html body:not(.ally) footer .footer-docs div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  html body:not(.ally) footer .footer-inner > div:last-child button,
+  html body:not(.ally) footer .footer-inner > div:last-child a,
+  html body:not(.ally) footer .container > div > div:last-child button,
+  html body:not(.ally) footer .container > div > div:last-child a,
+  html body:not(.ally) footer .doc-btn {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    background: #614E45 !important;
+    background-color: #614E45 !important;
+    border: 1.5px solid #967D71 !important;
+    box-shadow: none !important;
+    color: #FFFFFF !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+  }
+
+
+
+
+
+  html body:not(.ally) footer .footer-docs .doc-btn:hover,
+  html body:not(.ally) footer .footer-docs button:hover,
+  html body:not(.ally) footer .footer-docs a:hover {
+    background: #735D53 !important;
+    border-color: #C2A89B !important;
+  }
+    /* 1. Выразительные мятные рамки (2px) у всех белых карточек по всему сайту */
+  html body:not(.ally) .card,
+  html body:not(.ally) .dir-card,
+  html body:not(.ally) .rating-card,
+  html body:not(.ally) .cert-card,
+  html body:not(.ally) .review-card,
+  html body:not(.ally) .price-card,
+  
+  html body:not(.ally) .hero-side > div:not(.schedule-card):not(.hero-photo) {
+    background-color: #FFFFFF !important;
+    border: 2px solid #8DA8A1 !important;
+    box-shadow: 0 10px 26px rgba(19, 46, 42, 0.08) !important;
+  }
+
+  /* 2. Мягкий тёплый фон слоновой кости для блока записи и отзывов (связка с кофейным футером) */
+  html body:not(.ally) section[id*="review"],
+  html body:not(.ally) section[class*="review"],
+  html body:not(.ally) section[id*="book"],
+  html body:not(.ally) section[id*="form"],
+  html body:not(.ally) section[id*="contact"] {
+    background-color: #F4EFEA !important;
+    background-image: none !important;
+  }
+    /* Полностью убираем любые рамки, контуры и псевдоэлементы внутри ВСЕХ кнопок */
+  html body:not(.ally) .btn,
+  html body:not(.ally) button,
+  html body:not(.ally) a[class*="btn"],
+  html body:not(.ally) [role="button"] {
+    outline: none !important;
+  }
+
+  html body:not(.ally) .btn *,
+  html body:not(.ally) button *,
+  html body:not(.ally) a[class*="btn"] *,
+  html body:not(.ally) [role="button"] *,
+  html body:not(.ally) .btn::before,
+  html body:not(.ally) .btn::after,
+  html body:not(.ally) button::before,
+  html body:not(.ally) button::after,
+  html body:not(.ally) a[class*="btn"]::before,
+  html body:not(.ally) a[class*="btn"]::after {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+  /* Принудительная очистка внутренних тегов и теней самой кнопки Записаться */
+  html body:not(.ally) a.btn,
+  html body:not(.ally) button.btn,
+  html body:not(.ally) .btn-primary,
+  html body:not(.ally) [class*="btn"] {
+    box-shadow: 0 6px 18px rgba(19, 88, 82, 0.25) !important;
+    outline: none !important;
+    outline-offset: 0 !important;
+  }
+
+  html body:not(.ally) a.btn > *,
+  html body:not(.ally) button.btn > *,
+  html body:not(.ally) .btn-primary > *,
+  html body:not(.ally) [class*="btn"] > * {
+    border: 0 !important;
+    outline: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+html body.ally div#allyBar div.ally-bar-inner div.ally-group button.ally-opt {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border: 1px solid #ffff00 !important;
+    text-shadow: none !important;
+}
+
+html body.ally div#allyBar div.ally-bar-inner div.ally-group button.ally-opt.active {
+    background: #ffff00 !important;
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    border: 1px solid #ffff00 !important;
+}
+
+html body.ally div#allyBar div.ally-bar-inner div.ally-group button.ally-opt.scheme-white {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #ffffff !important;
+}
+
+html body.ally div#allyBar div.ally-bar-inner div.ally-group button.ally-opt.scheme-blue {
+    background: #9dd1ff !important;
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+    border: 1px solid #9dd1ff !important;
+}
+
+/* Шапка #allyBar — аккуратный светлый вид и чёткие кнопки во всех темах */
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar,
+html body.ally.scheme-white div#allyBar,
+html body.ally.scheme-blue div#allyBar {
+    background: #f4f6f8 !important;
+    background-color: #f4f6f8 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar span,
+html body.ally.scheme-white div#allyBar span,
+html body.ally.scheme-blue div#allyBar span {
+    background: transparent !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar button.ally-opt:not([data-scheme]),
+html body.ally.scheme-white div#allyBar button.ally-opt:not([data-scheme]),
+html body.ally.scheme-blue div#allyBar button.ally-opt:not([data-scheme]) {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar button.ally-opt.active:not([data-scheme]),
+html body.ally.scheme-white div#allyBar button.ally-opt.active:not([data-scheme]),
+html body.ally.scheme-blue div#allyBar button.ally-opt.active:not([data-scheme]) {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #0f172a !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar button.ally-opt[data-scheme="dark"],
+html body.ally.scheme-white div#allyBar button.ally-opt[data-scheme="dark"],
+html body.ally.scheme-blue div#allyBar button.ally-opt[data-scheme="dark"] {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    color: #ffff00 !important;
+    -webkit-text-fill-color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar button.ally-opt[data-scheme="white"],
+html body.ally.scheme-white div#allyBar button.ally-opt[data-scheme="white"],
+html body.ally.scheme-blue div#allyBar button.ally-opt[data-scheme="white"] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border: 2px solid #0f172a !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) div#allyBar button.ally-opt[data-scheme="blue"],
+html body.ally.scheme-white div#allyBar button.ally-opt[data-scheme="blue"],
+html body.ally.scheme-blue div#allyBar button.ally-opt[data-scheme="blue"] {
+    background: #9dd1ff !important;
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+    -webkit-text-fill-color: #063462 !important;
+    border: 2px solid #063462 !important;
+}
+
+
+
+
+</style>
+<script>
+  if (localStorage.getItem("a11yMode") === "1") {
+    document.documentElement.style.backgroundColor = "#000000";
+  }
+</script>
+
+<link rel="stylesheet" href="fix.css">
 </head>
 <body>
+<script>
+  if (localStorage.getItem("a11yMode") === "1") {
+    document.body.classList.add("a11y");
+  }
+</script>
 
 <div class="a11y-bar" id="a11yBar">
   <div class="container a11y-bar-inner">
     <div class="a11y-group">
       <span>Шрифт:</span>
-      <button type="button" class="a11y-opt" data-font="15px">А-</button>
-      <button type="button" class="a11y-opt active" data-font="18px">А</button>
-      <button type="button" class="a11y-opt" data-font="22px">А+</button>
+      <button type="button" class="ally-opt" data-font="15px">А-</button>
+      <button type="button" class="ally-opt active" data-font="18px">А</button>
+      <button type="button" class="ally-opt" data-font="22px">А+</button>
     </div>
     <div class="a11y-group">
       <span>Цвет:</span>
-      <button type="button" class="a11y-opt active" data-scheme="dark">Чёрный</button>
-      <button type="button" class="a11y-opt scheme-white" data-scheme="white">Белый</button>
-      <button type="button" class="a11y-opt scheme-blue" data-scheme="blue">Синий</button>
+      <button type="button" class="ally-opt active" data-scheme="dark">Чёрный</button>
+      <button type="button" class="ally-opt scheme-white" data-scheme="white">Белый</button>
+      <button type="button" class="ally-opt scheme-blue" data-scheme="blue">Синий</button>
     </div>
     <div class="a11y-group">
-      <button type="button" class="a11y-opt" id="toggleImagesBtn">Скрыть фото</button>
+      <button type="button" class="ally-opt" id="toggleImagesBtn">Скрыть фото</button>
     </div>
   </div>
 </div>
@@ -654,23 +1062,27 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 <header class="header">
   <div class="container header-inner">
     <a href="#top" class="logo">
-      <span class="logo-mark" aria-hidden="true">+</span>
-      <span>Медицинский центр<br>доктора Алексеевой С.Р.</span>
-    </a>
+  <img src="img/logo.svg.webp" alt="Медицинский центр доктора Алексеевой С.Р.">
+</a>
+
+
 
     <nav class="header-nav" aria-label="Навигация">
       <a href="#directions">Направления</a>
       <a href="#doctors">Врачи и график</a>
-      <a href="#chief">О главвраче</a>
+      
+	  <a href="#reviews">Отзывы</a>
+
       <a href="#contacts">Контакты</a>
       <a href="#prices">Цены</a>
 
     </nav>
 
     <div class="header-phones">
-      <a href="tel:+74950882131">8 (495) 088-21-31 · для звонков и СМС</a>
-      <a class="tg" href="https://t.me" target="_blank" rel="noopener">8 (985) 768-77-01 · Telegram, MAX</a>
-    </div>
+  <a href="tel:+74950882131">8 (495) 088-21-31</a>
+  <a class="tg" href="https://t.me" target="_blank" rel="noopener">Написать в Telegram</a>
+</div>
+
 
     <div class="header-actions">
       <button type="button" class="btn-accessibility" id="a11yToggle" aria-pressed="false">
@@ -717,17 +1129,31 @@ input[type="date"]::-webkit-calendar-picker-indicator {
         </div>
       </div>
 
-      <div class="hero-side">
+                  <div class="hero-side">
         <div class="hero-photo">
-          <img src="https://docpremier.ru/thumb/2/S9NI7ia4V-E8kuk9cTLvSw/800r533/d/img_9775.jpg" alt="Косметологический кабинет">
+          <img src="img/2.webp" alt="Главный врач Алексеева Сабина Рауфовна">
         </div>
+
+        <div style="background: rgba(255, 255, 255, 0.9); padding: 14px 18px; border-radius: 16px; margin-top: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);">
+                  <div style="background: rgba(255, 255, 255, 0.9); padding: 14px 18px; border-radius: 16px; margin-top: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);">
+          <p style="margin: 0 0 10px 0; font-style: italic; font-size: 15.5px; line-height: 1.5; color: #263B39;">
+            «Для меня важно, чтобы каждый пациент чувствовал заботу с первых минут в клинике, а визит к врачу был спокойным и безболезненным.
+          </p>
+          <p style="margin: 0 0 12px 0; font-style: italic; font-size: 15.5px; line-height: 1.5; color: #263B39;">
+            Мы используем современные методы диагностики и лечения, стерильные материалы и оборудование, а главное — бережно относимся к вашему времени и здоровью».
+          </p>
+          <strong style="display: block; font-size: 15px; color: #263B39;">Алексеева Сабина Рауфовна</strong>
+          <span style="font-size: 13.5px; color: #536965;">Главный врач, к.м.н., стоматолог, физиотерапевт</span>
+        </div>
+
+
         <div class="schedule-card">
           <h3>График работы</h3>
           <div class="hours">Вт, Ср, Чт, Сб · 10:00–21:00</div>
           <div class="days">Приём по предварительной записи</div>
         </div>
       </div>
-    </div>
+
   </section>
 
   <section class="section directions" id="directions">
@@ -866,7 +1292,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
          <div class="doctors-grid">
       <article class="doctor-card">
-        <img src="https://docpremier.ru/thumb/2/lvfQzhO2-909GUmbGAGsjw/800r533/d/img_9403_a_1.jpg" alt="Алексеева Сабина Рауфовна" class="doctor-photo">
+       <img src="img/2.webp" alt="Алексеева Сабина Рауфовна" class="doctor-photo">
+
         <div>
           <span class="doctor-cab">Кабинет № 4</span>
           <h3 class="doctor-name">Алексеева Сабина Рауфовна</h3>
@@ -876,7 +1303,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
       </article>
 
       <article class="doctor-card">
-        <img src="https://docpremier.ru/thumb/2/sY0Oxg_HpbDz5VfvU9o3Ww/800r533/d/chernov_aleksandr.jpg" alt="Чернов Александр Павлович" class="doctor-photo">
+       <img src="img/3.webp" alt="Чернов Александр Павлович" class="doctor-photo">
+ 
         <div>
           <span class="doctor-cab">Кабинет № 3</span>
           <h3 class="doctor-name">Чернов Александр Павлович</h3>
@@ -923,7 +1351,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
           </svg>
         </div>
         <div>
-          <span class="doctor-cab">Кабинет № 2</span>
+          <span class="doctor-cab">Кабинет № 1</span>
           <h3 class="doctor-name">Диханова Василиса Григорьевна</h3>
           <p class="doctor-role">К.м.н., врач стоматолог-ортопед (аккредитация до 25.02.2030)</p>
         </div>
@@ -964,7 +1392,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                 <td>№ 1</td>
                 <td><strong>Рахимова Эльмира Наилевна</strong></td>
                 <td>Вт, Чт</td>
-                <td>Вт, Чт, Сб (1 раз в мес. по графику)</td>
+                <td>Вт, Чт, Сб (одна суббота в месяц согласно графику)</td>
               </tr>
               <tr>
                 <td>№ 1</td>
@@ -973,10 +1401,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                 <td>Ср (по чётным числам)</td>
               </tr>
               <tr>
-                <td>№ 2</td>
+                <td>№ 1</td>
                 <td><strong>Диханова Василиса Григорьевна</strong></td>
                 <td>—</td>
-                <td>По записи</td>
+                <td>Временно приём не ведётся</td>
               </tr>
             </tbody>
           </table>
@@ -990,29 +1418,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     </div>
   </section>
 
-  <section class="section chief" id="chief">
-    <div class="container chief-inner">
-      <div class="chief-photo">
-        <img src="https://docpremier.ru/thumb/2/lvfQzhO2-909GUmbGAGsjw/800r533/d/img_9403_a_1.jpg" alt="Главный врач Алексеева С.Р.">
-      </div>
-      <div class="chief-text">
-        <h2 class="section-title chief-quote">Более 25 лет я отдала любимому делу — стоматологии и эстетической медицине</h2>
-        <p>
-          Для меня важно, чтобы каждый пациент чувствовал заботу с первых минут в клинике.
-          Я и моя команда подбираем лечение индивидуально, объясняем каждый этап и делаем всё,
-          чтобы визит к врачу был спокойным и безболезненным.
-        </p>
-        <p>
-          Мы используем современные методы диагностики и лечения, стерильные материалы и
-          оборудование, а главное — бережно относимся к вашему времени и здоровью.
-        </p>
-        <div class="chief-sign">
-          Алексеева Сабина Рауфовна
-          <span>Главный врач, к.м.н., стоматолог, физиотерапевт</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  
 <section id="results" class="section results-section">
   <div class="container">
     <h2 class="section-title">Результаты работ</h2>
@@ -1020,17 +1426,23 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
     <div class="results-grid">
       <figure class="result-card">
-        <img src="https://docpremier.ru/thumb/2/DEayunxUUC6JO_c22njwoQ/800r797/d/fullsizerender-4.jpg" alt="Реставрация зубов До и После" class="result-photo">
+      <img src="img/4.webp" alt="Реставрация зубов До и После" class="result-photo">
+
         <figcaption class="result-caption">Эстетическая реставрация зубов (До / После)</figcaption>
       </figure>
 
       <figure class="result-card">
-        <img src="https://docpremier.ru/thumb/2/6D1owCTmhX4pAoUxhMHzkA/800r794/d/fullsizerender.jpg" alt="Результат отбеливания Opalescence Boost" class="result-photo">
+        <img src="img/5.webp" alt="Результат отбеливания Opalescence Boost" class="result-photo">
+
         <figcaption class="result-caption">Профессиональное отбеливание Opalescence Boost</figcaption>
       </figure>
 
       
     </div>
+	<div style="text-align: center; margin-top: 28px;">
+  <button type="button" class="btn btn-primary" data-open-modal>Хочу такой же результат</button>
+</div>
+
   </div>
 </section>
 
@@ -1073,8 +1485,82 @@ input[type="date"]::-webkit-calendar-picker-indicator {
       </div>
     </div>
   </section>
+<section class="section reviews-section" id="reviews">
+  <div class="container">
+    <h2 class="section-title">Отзывы о нас</h2>
+    <p class="section-sub">Реальные истории наших пациентов и ответы главного врача</p>
 
-  <section class="section contacts" id="contacts">
+    <div class="reviews-list">
+      <div class="review-card">
+        <div class="review-header">
+          <strong>Анна</strong>
+          <span class="review-date">10 июня 2025</span>
+        </div>
+        <p class="review-text">Абсолютно чудесная клиника! Была у Сабины Рауфовны, вылечили кариес двух зубов и сделали чистку. Впервые увидела такой тщательный подход: каждый препарат показывают где произведен, объясняют, что будут делать и что самое главное показывают, что берется стерильный инструмент, а это очень важно! И еще, было совсем не больно, не смотря на то, что кариес был глубокий! В общем я осталась под очень приятным впечатлением и уже записалась на следующий прием:)</p>
+        <div class="review-reply">
+          <span class="reply-author">Ответ клиники:</span>
+          <p>Уважаемая Анна, спасибо за теплые слова! Мы стараемся повышать планку в своей работе, чтобы наши гости остались довольны качеством оказания медицинских услуг. С уважением, Алексеева Сабина Рауфовна.</p>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <strong>Луминица М.</strong>
+          <span class="review-date">27 мая 2025</span>
+        </div>
+        <p class="review-text">Наблюдаюсь в данной клинике, очень довольна чистотой, хорошим отношением и высококвалифицированными специалистами. Недавно удаляла сложный зуб у Александра Павловича Чернова, все прошло удачно, без осложнений, врач о всех возможных ощущениях предупредил и дал рекомендации как легче и быстрее восстановится, все прошло максимально комфортно. Данную клинику рекомендую.</p>
+        <div class="review-reply">
+          <span class="reply-author">Ответ клиники:</span>
+          <p>Уважаемая Ольга, спасибо за теплые слова! Будем совершенствоваться дальше! С уважением, Алексеева Сабина Рауфовна.</p>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <strong>Наталья Панкова</strong>
+          <span class="review-date">15 мая 2025</span>
+        </div>
+        <p class="review-text">В этом Медицинском центре работают только профессионалы!!! Своё здоровье и здоровье своей семьи доверяю только врачам этого центра. Всегда всё на высшем уровне!</p>
+        <div class="review-reply">
+          <span class="reply-author">Ответ клиники:</span>
+          <p>Дорогая Наталья Панкова, спасибо за теплые слова и высокую оценку нашего труда! Будем совершенствоваться дальше! С уважением, Алексеева Сабина Рауфовна.</p>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <strong>Наталья</strong>
+          <span class="review-date">05 марта 2025</span>
+        </div>
+        <p class="review-text">Если боитесь стоматологов, то Вам точно сюда! Очень внимательное отношение к пациентам, вплоть до контроля состояния на следующий день. Нареканий к работе нет, лечение качественное и профессиональное. Что важно: стоимость лечения полностью прозрачна, если сложное лечение — предоставляют план, лишнего не навязывают. Цены на лечение адекватные, а с учетом качества тем более. Охватила практически все услуги: лечение, гигиена, имплантация и ортодонтия — все на высочайшем уровне! Клинику рекомендую.</p>
+        <div class="review-reply">
+          <span class="reply-author">Ответ клиники:</span>
+          <p>Уважаемая Наталья, спасибо за Ваш отзыв! Ваши добрые слова стимулируют на еще более плодотворную работу! С уважением, главный врач Алексеева Сабина Рауфовна.</p>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <strong>Ева</strong>
+          <span class="review-date">22 ноября 2023</span>
+        </div>
+        <p class="review-text">Хочу выразить благодарность врачам стоматологической клиники доктора Алексеевой. Качество услуг на высшем уровне, индивидуальный подход к каждому клиенту. И что не мало важно, удобное расположение клиники.</p>
+        <div class="review-reply">
+          <span class="reply-author">Ответ клиники:</span>
+          <p>Дорогая Ева, спасибо за Ваш отзыв, спасибо, что выбрали нас! Мы всегда рядом. С уважением, Алексеева Сабина Рауфовна.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-cta">
+     <a href="https://yandex.ru/maps/org/meditsinskiy_tsentr_doktora_alekseyevoy_s_r_/121076381141/reviews/?ll=37.666790%2C55.774078&z=15.6" target="_blank" rel="noopener" class="btn btn-primary">Оставить отзыв на Яндекс Картах</a>
+
+    </div>
+  </div>
+</section>
+
+  <section class="section contacts-section" id="contacts">
+
     <div class="container">
       <h2 class="section-title">Контакты</h2>
       <p class="section-sub">Ждём вас по адресу: Москва, Комсомольская площадь, дом 6. Запишитесь удобным способом.</p>
@@ -1089,7 +1575,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
           <div class="contact-item">
             <div class="label">Телефоны и мессенджеры</div>
             <div class="value"><a href="tel:+74950882131">8 (495) 088-21-31 · для звонков и СМС</a></div>
-            <div class="value"><a href="https://t.me" target="_blank" rel="noopener">8 (985) 768-77-01 · Telegram, MAX</a></div>
+            <div class="value"><a href="https://t.me/+79857687701" target="_blank" rel="noopener">8 (985) 768-77-01 · Telegram, MAX</a></div>
+			<div class="value"><a href="mailto:info@docpremier.ru">info@docpremier.ru</a> · Эл. почта</div>
+
           </div>
           <div class="contact-item">
             <div class="label">График работы</div>
@@ -1104,10 +1592,45 @@ input[type="date"]::-webkit-calendar-picker-indicator {
           <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A6c13d5f325a072844f53e6caa48dd38a8925aab2ad38f3aea3c7d31f72160d0e&amp;width=100%25&amp;height=420&amp;lang=ru_RU&amp;scroll=true"></script>
         </div>
       </div>
+	  <div style="margin-top: 24px; margin-bottom: 10px;">
+  <a href="https://yandex.ru/maps/?rtext=~Москва, Комсомольская площадь, 6&rtt=auto" target="_blank" rel="noopener" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+
+    <span>🧭 Построить маршрут в Яндекс Картах</span>
+  </a>
+</div>
+
+	  <details class="routes-spoiler" style="margin-top: 24px;">
+  <summary class="btn btn-outline" style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; user-select: none;">
+    <span>Как добраться пешком и на автомобиле (схемы проезда)</span>
+    <span style="font-size: 12px;">▼</span>
+  </summary>
+
+	    <div class="routes-grid" style="margin-top: 10px;">
+
+      <div class="route-card">
+        <h3>Как до нас добраться пешком:</h3>
+        <img src="img/7.gif" alt="Пеший маршрут до клиники от метро Комсомольская" class="route-map">
+
+        <p class="route-tag">Пеший маршрут</p>
+        <p>Медицинский центр доктора Алексеевой Сабины Рауфовны располагается в шаговой доступности от метро Комсомольская (ЦАО).</p>
+        <p>Станция метро Комсомольская, выход к Казанскому вокзалу (на вокзал не заходить), выход в город наверх по лестнице, из стеклянных дверей направо до Театра (Центральный Дом Культуры Железнодорожников). Далее перейти по пешеходному переходу, повернуть направо, пройти примерно 50 метров вниз, повернуть налево и пройти примерно 20 метров до входа в клинику (стеклянная дверь, домофон, вывеска «Медицинский центр доктора С.Р.»). Весь путь занимает примерно 5 минут.</p>
+      </div>
+
+      <div class="route-card">
+        <h3>Как доехать на автомобиле:</h3>
+        <img src="img/8.gif" alt="Маршрут на автомобиле до клиники" class="route-map">
+
+        <p class="route-tag">На машине</p>
+        <p>Из центра по улице Краснопрудная, за универмагом Московский повернуть направо на Краснопрудный переулок, ещё раз направо, объехать полностью Универмаг, до входа в клинику (стеклянная дверь, домофон, вывеска «Медицинский центр доктора Алексеевой С.Р.»)</p>
+      </div>
+    </div>
+	</details>
+
     </div>
   </section>
-  <section class="cert-section" id="certificates">
-  <div class="cert-card">
+  <section class="cert-section" id="certificates" style="height: auto; min-height: auto; padding-bottom: 60px;">
+<div class="cert-card" style="display: grid; grid-template-columns: 1fr 420px; gap: 30px; align-items: center; height: auto;">
+
     <div class="cert-info">
       <span class="cert-badge">Идея для подарка</span>
       <h2>Подарочные сертификаты</h2>
@@ -1132,17 +1655,22 @@ input[type="date"]::-webkit-calendar-picker-indicator {
         </div>
       </div>
 
-      <button type="button" class="btn btn-primary" data-open-modal data-cert="true">Оформить сертификат</button>
+     <button type="button" class="btn btn-primary" data-open-modal data-gift="true">Оформить сертификат</button>
+
+
 
     </div>
 
-    <div class="cert-visual">
-      <img src="https://docpremier.ru/thumb/2/dOod6Ttuq6tDHb1o9ZJVsQ/580r450/d/sertifikat_a-6_1.jpg" alt="Подарочный сертификат">
-    </div>
+          <div class="cert-visual" style="display: flex; align-items: center; justify-content: center; width: auto; max-width: 420px; height: auto;">
+        <img src="img/6.webp" alt="Подарочный сертификат" style="width: 100%; height: auto; object-fit: contain; border-radius: 12px; display: block;">
+      </div>
+
   </div>
 </section>
 
-  <section class="price-section" id="prices">
+  <section class="price-section" id="prices" style="clear: both; padding-top: 80px;">
+
+
   <h2>Прейскурант на платные услуги</h2>
   <div class="price-search-box">
     <input type="text" id="price-search" placeholder="Поиск по названию услуги или коду (например: пломба, чистка, 1001)...">
@@ -1150,17 +1678,166 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   <div id="price-container"></div>
 </section>
 
+<!-- Секция О клинике -->
+<section id="about-clinic" class="clinic-info-section">
+  <div class="container">
+    <h2>О клинике</h2>
+    <details class="sout-accordion">
+  <summary class="sout-summary">
+    <span>Сводные данные о результатах специальной оценки условий труда в части установления классов и подклассов</span>
+    <span class="btn btn-primary sout-toggle-btn">Показать таблицу ▼</span>
+  </summary>
 
+
+
+
+    <div class="table-responsive">
+      <table class="sout-table">
+        <thead>
+          <tr>
+            <th>№ п/п</th>
+            <th>Должность</th>
+            <th>Дата проведения</th>
+            <th>Организация</th>
+            <th>Установлен класс (подкласс)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1.</td><td>Исполнительный директор</td><td>09.08.2025</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>2.</td><td>Главная медицинская сестра</td><td>28.01.2025</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>3.</td><td>Управляющий медицинским центром</td><td>05.07.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>4.</td><td>Главный врач</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>5.</td><td>Врач-стоматолог – хирург</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>6.</td><td>Врач-стоматолог-ортопед</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>7.</td><td>Врач-стоматолог-терапевт</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>8.</td><td>Врач-стоматолог</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>9.</td><td>Врач-ортодонт</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>10.</td><td>Врач-физиотерапевт</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>11.</td><td>Рентгенолаборант</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>12.</td><td>Медицинская сестра</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>13.</td><td>Медицинская сестра физиотерапии</td><td>28.01.2024</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>14.</td><td>Врач-косметолог</td><td>25.10.2022</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>15.</td><td>Медицинская сестра по косметологии</td><td>25.10.2022</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>16.</td><td>Уборщик служебных помещений</td><td>22.07.2022</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+          <tr><td>17.</td><td>Администратор</td><td>22.07.2022</td><td>ООО «АНАЛИТПРОФ»</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+</details>
+
+
+    <div class="certs-header">
+  <h3 class="certs-title" style="margin: 0;">Лицензии и сертификаты</h3>
+  <div class="certs-nav">
+    <button type="button" class="certs-btn prev-btn" aria-label="Назад">&#8592;</button>
+    <button type="button" class="certs-btn next-btn" aria-label="Вперед">&#8594;</button>
+  </div>
+</div>
+
+<div class="certs-track" id="certsTrack">
+  <div class="cert-card" data-full="certs/1.webp"><img src="certs/1.webp" alt="Лицензия 1" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/2.webp"><img src="certs/2.webp" alt="Лицензия 2" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/3.webp"><img src="certs/3.webp" alt="Лицензия 3" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/4.webp"><img src="certs/4.webp" alt="Лицензия 4" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/5.webp"><img src="certs/5.webp" alt="Сертификат 5" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/6.webp"><img src="certs/6.webp" alt="Сертификат 6" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/7.webp"><img src="certs/7.webp" alt="Сертификат 7" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/8.webp"><img src="certs/8.webp" alt="Сертификат 8" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/9.webp"><img src="certs/9.webp" alt="Сертификат 9" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/10.webp"><img src="certs/10.webp" alt="Сертификат 10" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/11.webp"><img src="certs/11.webp" alt="Сертификат 11" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/12.webp"><img src="certs/12.webp" alt="Сертификат 12" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/13.webp"><img src="certs/13.webp" alt="Сертификат 13" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/14.webp"><img src="certs/14.webp" alt="Сертификат 14" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/15.webp"><img src="certs/15.webp" alt="Сертификат 15" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/16.webp"><img src="certs/16.webp" alt="Сертификат 16" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/17.webp"><img src="certs/17.webp" alt="Сертификат 17" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/18.webp"><img src="certs/18.webp" alt="Сертификат 18" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/19.webp"><img src="certs/19.webp" alt="Сертификат 19" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/20.webp"><img src="certs/20.webp" alt="Сертификат 20" loading="lazy"></div>
+  <div class="cert-card" data-full="certs/21.webp"><img src="certs/21.webp" alt="Сертификат 21" loading="lazy"></div>
+</div>
+
+<!-- Модальное окно с крестиком -->
+<div class="cert-modal" id="certModal">
+  <span class="cert-close" id="certClose">&times;</span>
+  <div class="cert-modal-wrap">
+    <button type="button" class="cert-modal-nav cert-modal-prev" id="certModalPrev" aria-label="Предыдущий">&#8592;</button>
+    <img class="cert-modal-img" id="certModalImg" src="" alt="Просмотр документа">
+    <button type="button" class="cert-modal-nav cert-modal-next" id="certModalNext" aria-label="Следующий">&#8594;</button>
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+
+
+<section class="section chief-feedback-section" id="chief-feedback">
+  <div class="container">
+    <h2 class="section-title">Обратная связь с главным врачом</h2>
+    <p class="section-sub"><strong>График приёма граждан главным врачом:</strong> Четверг — с 18.00 по 20.00</p>
+    <p class="section-sub">Вы можете заполнить форму ниже для оперативного решения Вашего вопроса</p>
+    <details style="margin-top: 20px;">
+            <summary class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;"><span>Написать главному врачу</span><span style="font-size: 12px;">▼</span></summary>
+
+
+          <form id="chiefFeedbackForm" class="chief-feedback-form" style="margin-top: 20px; margin-left: 0; max-width: 640px; background: #FFFFFF; border: 2px solid #156358; border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);">
+
+      <div class="cf-group">
+        <label for="cfName">Фамилия, имя, отчество *</label>
+        <input type="text" id="cfName" required placeholder="Иванов Иван Иванович">
+      </div>
+
+      <div class="cf-group">
+        <label for="cfPhone">Номер телефона *</label>
+        <input type="tel" id="cfPhone" required placeholder="+7 (999) 000-00-00">
+      </div>
+
+      <div class="cf-group">
+        <label for="cfEmail">E-mail для обратного ответа *</label>
+        <input type="email" id="cfEmail" required placeholder="example@mail.ru">
+      </div>
+
+      <div class="cf-group">
+        <label>Выберите тему *</label>
+        <div class="cf-radios">
+          <label><input type="radio" name="cfTopic" value="Жалоба" required> Жалоба</label>
+          <label><input type="radio" name="cfTopic" value="Предложение"> Предложение</label>
+          <label><input type="radio" name="cfTopic" value="Благодарность"> Благодарность</label>
+          <label><input type="radio" name="cfTopic" value="Вопрос"> Вопрос</label>
+        </div>
+      </div>
+
+      <div class="cf-group">
+        <label for="cfMessage">Опишите ситуацию *</label>
+        <textarea id="cfMessage" rows="4" required placeholder="Опишите ваш вопрос или обращение..."></textarea>
+        <small style="color: #666; display: block; margin-top: 6px;">Если к обращению нужно приложить фото или документы, администратор запросит их при звонке или по указанному E-mail.</small>
+      </div>
+
+      <div class="cf-group cf-consent">
+        <label>
+          <input type="checkbox" id="cfConsent" required> Я согласен(-на) на обработку персональных данных
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Отправить</button>
+      <p id="cfSuccess" style="display:none; color: #198754; font-weight: 600; margin-top: 15px;">✅ Ваше обращение отправлено главному врачу! Мы свяжемся с вами в ближайшее время.</p>
+    </form>
+	</details>
+
+  </div>
+</section>
 </main>
-
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
       <div>
-        <div class="logo">
-          <span class="logo-mark" aria-hidden="true">+</span>
-          <span>Медицинский центр<br>доктора Алексеевой С.Р.</span>
-        </div>
+              <div style="display: inline-block; background-color: #F5EFEA; padding: 10px 16px; border-radius: 10px; margin-bottom: 14px;">
+        <img src="img/logo.svg.webp" alt="Медицинский центр доктора Алексеевой С.Р." style="display: block; max-width: 240px; height: auto;">
+      </div>
+
         <p>Современная стоматология и косметология у Комсомольской площади. Опыт более 25 лет, лечение без боли.</p>
       </div>
       <div>
@@ -1181,7 +1858,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 <button type="button" class="doc-btn" data-doc="Территориальная программа госгарантий">Программа госгарантий</button>
 <button type="button" class="doc-btn" data-doc="Льготные аптеки (Приказ ДЗМ № 210)">Льготные аптеки (Приказ № 210)</button>
 <button type="button" class="doc-btn" data-doc="Независимая оценка качества (Анкетирование)">Анкетирование пациентов</button>
-<a href="https://minzdrav.gov.ru" target="_blank" rel="noopener" class="doc-btn" style="text-decoration:none; text-align:left;">Рубрикатор клинических рекомендаций ↗</a>
+<a href="https://anketa.rosminzdrav.ru/ambulator/0" target="_blank" rel="noopener" class="doc-btn" style="text-decoration:none; text-align:left;">Рубрикатор клинических рекомендаций ↗</a>
 
       </div>
     </div>
@@ -1313,5 +1990,95 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 </div>
 
 <script src="script.js"></script>
+<script>
+  const track = document.getElementById('certsTrack');
+  const prevBtn = document.querySelector('.prev-btn');
+  const nextBtn = document.querySelector('.next-btn');
+
+  nextBtn.addEventListener('click', () => {
+    track.scrollBy({ left: 300, behavior: 'smooth' });
+  });
+
+  prevBtn.addEventListener('click', () => {
+    track.scrollBy({ left: -300, behavior: 'smooth' });
+  });
+
+  const modal = document.getElementById('certModal');
+  const modalImg = document.getElementById('certModalImg');
+  const closeBtn = document.getElementById('certClose');
+  const modalPrev = document.getElementById('certModalPrev');
+  const modalNext = document.getElementById('certModalNext');
+  const cards = Array.from(document.querySelectorAll('#certsTrack .cert-card[data-full]'));
+
+  let currentIndex = 0;
+
+  function showCert(index) {
+    if (index < 0) index = cards.length - 1;
+    if (index >= cards.length) index = 0;
+    currentIndex = index;
+    modalImg.src = cards[currentIndex].getAttribute('data-full');
+    modal.classList.add('active');
+  }
+
+  cards.forEach((card, index) => {
+    card.addEventListener('click', () => showCert(index));
+  });
+
+  modalPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showCert(currentIndex - 1);
+  });
+
+  modalNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showCert(currentIndex + 1);
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') modal.classList.remove('active');
+    if (e.key === 'ArrowLeft') showCert(currentIndex - 1);
+    if (e.key === 'ArrowRight') showCert(currentIndex + 1);
+  });
+</script>
+<style>
+html body.ally:not(.scheme-white):not(.scheme-blue):not(.x):not(.y) div#allyBar button.ally-opt[data-scheme="white"],
+html body.ally div#allyBar button.ally-opt[data-scheme="white"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue):not(.x):not(.y) div#allyBar button.ally-opt[data-scheme="blue"],
+html body.ally div#allyBar button.ally-opt[data-scheme="blue"] {
+  background: #9dd1ff !important;
+  background-color: #9dd1ff !important;
+  color: #063462 !important;
+  -webkit-text-fill-color: #063462 !important;
+  border: 2px solid #063462 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) .header img,
+html body.ally:not(.scheme-white):not(.scheme-blue) .header svg,
+html body.ally:not(.scheme-white):not(.scheme-blue) .logo img,
+html body.ally:not(.scheme-white):not(.scheme-blue) .logo svg {
+    filter: brightness(0) invert(1) !important;
+}
+</style>
+
+
+
 </body>
 </html>

@@ -578,10 +578,1393 @@ body.a11y .ally-bar,
 body.a11y .a11y-bar {
     zoom: 1 !important;
 }
+/* Форма обратной связи с главным врачом */
+.chief-feedback-section { padding: 60px 0; background: #f8fafc; }
+.chief-feedback-form { max-width: 600px; margin: 30px auto 0; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.cf-group { margin-bottom: 18px; }
+.cf-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+.cf-group input[type="text"],
+.cf-group input[type="tel"],
+.cf-group input[type="email"],
+.cf-group textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; box-sizing: border-box; font-family: inherit; }
+.cf-radios { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 6px; }
+.cf-radios label { font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.cf-consent label { font-weight: 400; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+/* Раздел Контакты и схемы проезда */
+.contacts-section { padding: 60px 0; }
+.contacts-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 25px 0 40px; }
+.contact-item { background: #f8fafc; padding: 16px 20px; border-radius: 12px; }
+.contact-label { display: block; font-size: 13px; color: #64748b; margin-bottom: 4px; }
+.contact-value { font-size: 17px; font-weight: 700; color: #0f172a; text-decoration: none; }
+.routes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.route-card { background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.route-card h3 { margin-top: 0; margin-bottom: 15px; font-size: 20px; }
+.route-map { width: 100%; height: auto; border-radius: 12px; margin-bottom: 12px; display: block; }
+.route-tag { display: inline-block; background: #e2e8f0; color: #334155; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
+.route-card p { line-height: 1.6; color: #334155; margin-bottom: 10px; }
+/* Раздел Отзывы о нас */
+.reviews-section { padding: 60px 0; background: #f8fafc; }
+.reviews-list { display: grid; gap: 20px; margin-top: 30px; }
+.review-card { background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+.review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
+.review-header strong { font-size: 17px; color: #0f172a; }
+.review-date { font-size: 13px; color: #64748b; }
+.review-text { line-height: 1.6; color: #334155; margin: 0 0 16px; }
+.review-reply { background: #f1f5f9; padding: 14px 18px; border-radius: 12px; : 3px solid #0ea5e9; }
+.reply-author { display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+.review-reply p { margin: 0; font-size: 14px; line-height: 1.5; color: #475569; }
+.reviews-cta { text-align: center; margin-top: 32px; }
+/* === МАКСИМАЛЬНЫЙ ПРЕМИАЛЬНЫЙ ДИЗАЙН И АНИМАЦИИ === */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 1. Тонкая индикаторная линия прокрутки в самом верху экрана */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #0d9488, #38bdf8, #0d9488);
+  z-index: 9999;
+  transition: width 0.1s ease-out;
+  box-shadow: 0 0 10px rgba(13, 148, 136, 0.5);
+}
+
+/* 2. Эффект матового стекла у закреплённой шапки */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.35s ease, padding 0.35s ease;
+}
+.header.scrolled {
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+}
+
+/* Подчёркивание ссылок в меню при наведении */
+.header-nav a {
+  position: relative;
+  transition: color 0.25s ease;
+}
+.header-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #0d9488;
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.header-nav a:hover::after {
+  width: 100%;
+}
+
+/* 3. Эффект «живого блика» и мягкого нажатия на главных кнопках */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background 0.3s ease !important;
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+}
+.btn-primary:hover::before {
+  left: 140%;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(13, 148, 136, 0.35) !important;
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* 4. Объёмные карточки и мягкое увеличение фото при наведении */
+.adv-card, .doctor-card, .result-card, .review-card, .route-card, .contact-item, .chief-feedback-form {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+}
+.adv-card:hover, .doctor-card:hover, .result-card:hover, .review-card:hover, .route-card:hover, .contact-item:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 45px rgba(13, 148, 136, 0.13) !important;
+  border-color: rgba(13, 148, 136, 0.4) !important;
+}
+.doctor-card, .result-card, .chief-photo {
+  overflow: hidden;
+}
+.doctor-photo, .result-photo, .chief-photo img, .route-map {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.doctor-card:hover .doctor-photo,
+.result-card:hover .result-photo,
+.chief-photo:hover img,
+.route-card:hover .route-map {
+  transform: scale(1.04);
+}
+
+/* 5. Каскадное плавное появление блоков при прокрутке */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(32px) scale(0.98);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 6. Компактная горизонтальная карусель отзывов */
+.reviews-slider-wrap {
+  position: relative;
+  margin-top: 25px;
+}
+.reviews-list.is-slider {
+  display: flex !important;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 24px;
+  padding: 14px 6px 26px;
+  scrollbar-width: none;
+}
+.reviews-list.is-slider::-webkit-scrollbar {
+  display: none;
+}
+.reviews-list.is-slider .review-card {
+  flex: 0 0 calc(50% - 12px);
+  min-width: 320px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.reviews-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.rev-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+  font-size: 19px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
+}
+.rev-arrow:hover {
+  background: #0d9488;
+  color: #fff;
+  border-color: #0d9488;
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+}
+
+/* 7. Парящая кнопка «Наверх» */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(13, 148, 136, 0.3);
+  color: #0d9488;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.35s ease;
+  z-index: 890;
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background: #0d9488;
+  color: #fff;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+  .reviews-list.is-slider .review-card {
+    flex: 0 0 88%;
+    min-width: 280px;
+  }
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+/* Карусель сертификатов */
+.certs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 35px;
+  margin-bottom: 20px;
+}
+
+.certs-nav {
+  display: flex;
+  gap: 12px;
+}
+
+/* Стрелки 1-в-1 как .rev-arrow в отзывах */
+.certs-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 19px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+}
+
+.certs-btn:hover {
+  background: #0d9488;
+  color: #ffffff;
+  border-color: #0d9488;
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+}
+
+.certs-btn:active {
+  transform: scale(0.96);
+}
+
+.certs-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.certs-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Карточки с плавным подъемом как у .review-card */
+.cert-card {
+  flex: 0 0 calc(25% - 15px);
+  min-width: 240px;
+  height: 320px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  scroll-snap-align: start;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 45px rgba(13, 148, 136, 0.13);
+  border-color: rgba(13, 148, 136, 0.4);
+}
+
+.cert-card img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Модальное окно (Лайтбокс) */
+.cert-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cert-modal.active {
+  display: flex;
+}
+
+.cert-modal-img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  background: #fff;
+}
+
+.cert-close {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  color: #ffffff;
+  font-size: 44px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.cert-close:hover {
+  opacity: 0.7;
+}
+
+/* Аккордеон для таблицы СОУТ */
+.sout-accordion {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 30px;
+}
+
+.sout-summary {
+  font-weight: 600;
+  font-size: 16px;
+  color: #0f172a;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.sout-summary::-webkit-details-marker {
+  display: none;
+}
+
+.sout-toggle-btn {
+  padding: 9px 18px !important;
+  font-size: 13px !important;
+  border-radius: 20px !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sout-accordion[open] .sout-toggle-btn {
+  font-size: 0 !important;
+}
+
+.sout-accordion[open] .sout-toggle-btn::after {
+  content: "Свернуть ▲";
+  font-size: 13px;
+}
+
+.sout-accordion[open] .sout-summary {
+  margin-bottom: 16px;
+}
+/* Контейнер для картинки и стрелок рядом с ней */
+.cert-modal-wrap {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 850px !important;
+    height: 85vh !important;
+    max-width: 90vw !important;
+}
+
+.cert-modal-img {
+    max-width: calc(100% - 140px) !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: #fff;
+}
+
+.cert-modal-nav {
+    position: fixed !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 9999 !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.cert-modal-prev {
+    left: calc(50% - 425px) !important;
+    right: auto !important;
+}
+
+.cert-modal-next {
+    right: calc(50% - 425px) !important;
+    left: auto !important;
+}
+
+.cert-modal-nav:hover {
+    background: #0d9488;
+    border-color: #0d9488;
+    transform: translateY(-50%) scale(1.08) !important;
+}
+
+@media (max-width: 920px) {
+    .cert-modal-prev {
+        left: 15px !important;
+    }
+    .cert-modal-next {
+        right: 15px !important;
+    }
+    .cert-modal-img {
+        max-width: calc(100% - 110px) !important;
+    }
+    .cert-modal-nav {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 18px !important;
+    }
+}
 
 
+/* Глянцевый живой блик для всех стрелок (сертификаты, модалка, отзывы) */
+.certs-btn,
+.cert-modal-nav,
+.rev-arrow {
+  position: relative;
+  overflow: hidden;
+}
+
+.certs-btn::after,
+.cert-modal-nav::after,
+.rev-arrow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.certs-btn:hover::after,
+.cert-modal-nav:hover::after,
+.rev-arrow:hover::after {
+  left: 140%;
+}
+/* Единый глубокий цвет наведения для всех стрелок (как у главных кнопок) */
+.certs-btn:hover,
+.cert-modal-nav:hover,
+.rev-arrow:hover {
+  background-color: #1b685b !important;
+  border-color: #1b685b !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(27, 104, 91, 0.25) !important;
+}
+/* Единый глубокий цвет для всех акцентных кнопок на сайте */
+.btn-primary,
+.sout-toggle-btn {
+  background: #1b685b !important;
+  background-color: #1b685b !important;
+}
+
+.btn-primary:hover,
+.sout-toggle-btn:hover {
+  background: #145046 !important;
+  background-color: #145046 !important;
+}
+/* Векторный логотип в шапке */
+.header .logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header .logo img {
+  height: 52px; /* Оптимальная высота под вашу шапку */
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .header .logo img {
+    height: 40px;
+  }
+}
+/* 1. Благородный мятно-алебастровый фон — ТОЛЬКО в обычной версии */
+body:not(.a11y),
+body:not(.a11y) main,
+body:not(.a11y) section:not(.footer):not([class*="footer"]) {
+  background: #eef3f2 !important;
+  background-color: #eef3f2 !important;
+  background-image: none !important;
+}
+
+/* 1. Чистая белая шапка в одну линию с воздухом по бокам */
+body:not(.ally) .header {
+  position: relative !important;
+  background-color: #FFFFFF !important;
+  border-bottom: 1.5px solid #C8D6D2 !important;
+  box-shadow: 0 4px 18px rgba(17, 29, 26, 0.05) !important;
+}
+
+body:not(.ally) .header::before {
+  display: none !important;
+}
+
+body:not(.ally) .header .container,
+body:not(.ally) .header-inner {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 20px !important;
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+  box-sizing: border-box !important;
+}
+
+body:not(.ally) .header-nav {
+  gap: 22px !important;
+  white-space: nowrap !important;
+}
+
+body:not(.ally) .header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+}
+
+body:not(.ally) .header-phones,
+body:not(.ally) .header-phones a,
+body:not(.ally) .header-actions .btn,
+body:not(.ally) .header-actions button {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* 2. Свежий светло-мятный фон (#E7EFEC) для страницы (исключая футер) */
+body:not(.ally),
+body:not(.ally) main {
+  background-color: #E7EFEC !important;
+  background-image: none !important;
+}
+
+body:not(.ally) .hero {
+  background: linear-gradient(180deg, #F3F7F6 0%, #E7EFEC 100%) !important;
+}
+
+/* 3. Выравнивание колонок первого экрана */
+body:not(.ally) .hero-grid,
+body:not(.ally) .hero-inner,
+body:not(.ally) .hero .container > div {
+  align-items: stretch !important;
+}
+
+body:not(.ally) .hero-content,
+body:not(.ally) .hero-main,
+body:not(.ally) .hero-side {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+body:not(.ally) .rating-card {
+  margin-top: auto !important;
+  padding: 22px 24px !important;
+}
+
+/* 4. Ограничение ширины подзаголовка */
+body:not(.ally) .hero-sub,
+body:not(.ally) .hero-content > p,
+body:not(.ally) .hero-main > p {
+  max-width: 540px !important;
+  font-size: 17px !important;
+  line-height: 1.55 !important;
+  color: #364542 !important;
+}
+
+/* 5. Холодная цветокоррекция фото главврача */
+body:not(.ally) .hero-photo img {
+  filter: saturate(0.84) brightness(1.05) contrast(1.05) hue-rotate(6deg) !important;
+  border-radius: 16px !important;
+}
+
+/* 6. Контрастные чисто-белые карточки */
+body:not(.ally) .card,
+body:not(.ally) .dir-card,
+body:not(.ally) .rating-card,
+body:not(.ally) .cert-card,
+body:not(.ally) .hero-side > div:not(.schedule-card):not(.hero-photo),
+
+body:not(.ally) .review-card,
+body:not(.ally) .price-card {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #B6C7C2 !important;
+  box-shadow: 0 8px 24px rgba(19, 46, 42, 0.07) !important;
+}
+
+body:not(.ally) .dir-card > div,
+body:not(.ally) .dir-card [class*="card"],
+body:not(.ally) .dir-card [class*="box"],
+body:not(.ally) .dir-card [class*="item"] {
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+/* 7. Типографика и золотые звёзды */
+body:not(.ally) h1,
+body:not(.ally) h2,
+body:not(.ally) h3,
+body:not(.ally) .section-title,
+body:not(.ally) strong {
+  color: #1A2B28 !important;
+}
+
+body:not(.ally) p,
+body:not(.ally) .section-sub,
+body:not(.ally) .hero-badges span,
+body:not(.ally) .header-phones span {
+  color: #364542 !important;
+}
+
+body:not(.ally) .hero-side span,
+body:not(.ally) .rating-meta,
+body:not(.ally) .rating-meta span,
+body:not(.ally) .rating-card div:not(.stars):not(.rating-score) {
+  color: #364542 !important;
+  font-weight: 500 !important;
+}
+
+body:not(.ally) .rating-card .stars,
+body:not(.ally) .stars {
+  color: #F5A623 !important;
+  letter-spacing: 2px !important;
+  font-size: 16px !important;
+}
+
+body:not(.ally) .hero-side p {
+  font-style: normal !important;
+  color: #1F302D !important;
+}
+
+/* 8. Кнопки */
+body:not(.ally) .btn-primary,
+body:not(.ally) button[type="submit"],
+body:not(.ally) .sout-toggle-btn {
+  background-color: #135852 !important;
+  border: 1.5px solid #135852 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(19, 88, 82, 0.2) !important;
+}
+
+body:not(.ally) .hero-cta .btn-primary {
+  padding: 15px 30px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 24px rgba(19, 88, 82, 0.34) !important;
+}
+
+body:not(.ally) .btn-primary:hover,
+body:not(.ally) button[type="submit"]:hover,
+body:not(.ally) .sout-toggle-btn:hover {
+  background-color: #0D423D !important;
+  border-color: #0D423D !important;
+  color: #ffffff !important;
+}
+
+body:not(.ally) .btn-outline {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #B6C7C2 !important;
+  color: #1A2B28 !important;
+  font-weight: 600 !important;
+  padding: 15px 24px !important;
+  box-shadow: 0 4px 12px rgba(19, 46, 42, 0.05) !important;
+}
+
+body:not(.ally) .btn-outline:hover {
+  background-color: #F3F7F6 !important;
+  border-color: #135852 !important;
+  color: #135852 !important;
+}
+
+body:not(.ally) .schedule-card,
+body:not(.ally) .schedule-card h3,
+body:not(.ally) .schedule-card .hours,
+body:not(.ally) .schedule-card .days {
+  background-color: #135852 !important;
+  color: #ffffff !important;
+}
+
+body:not(.ally) .header-nav a,
+body:not(.ally) .header-phones a {
+  color: #1A2B28 !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+/* 9. ТЁПЛЫЙ КОФЕЙНЫЙ ФУТЕР (#4E3E37) — мягкий, не тёмный */
+html body:not(.ally) footer,
+html body:not(.ally) .footer {
+
+  background: #4E3E37 !important;
+  background-color: #4E3E37 !important;
+  background-image: none !important;
+  color: #E6DDD6 !important;
+  border-top: 1px solid #69544B !important;
+}
+
+html body:not(.ally) footer::before,
+html body:not(.ally) footer::after {
+  display: none !important;
+}
+
+/* Второстепенный текст в футере */
+html body:not(.ally) footer p,
+html body:not(.ally) footer span,
+html body:not(.ally) footer div {
+  color: #E6DDD6 !important;
+}
+
+/* Заголовки и телефоны в футере */
+html body:not(.ally) footer h3,
+html body:not(.ally) footer h4,
+html body:not(.ally) footer strong,
+html body:not(.ally) footer p a {
+  color: #FFFFFF !important;
+}
+
+/* Единый стиль для ВСЕХ 8 кнопок документов (убираем мятную рамку у последних 5) */
+html body:not(.ally) footer .footer-docs {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 340px !important;
+  gap: 8px !important;
+}
+
+html body:not(.ally) footer .footer-docs > div {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+html body:not(.ally) footer .footer-docs .doc-btn,
+html body:not(.ally) footer .footer-docs button,
+html body:not(.ally) footer .footer-docs a {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: #614E45 !important;
+  background-color: #614E45 !important;
+  border: 1.5px solid #967D71 !important;
+  border-color: #967D71 !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+html body:not(.ally) footer .footer-docs .doc-btn:hover,
+html body:not(.ally) footer .footer-docs button:hover,
+html body:not(.ally) footer .footer-docs a:hover {
+  background: #735D53 !important;
+  background-color: #735D53 !important;
+  border-color: #C2A89B !important;
+}
+
+/* Контрастный текст под картами и белые рамки лицензий */
+body:not(.ally) [class*="route"] p,
+body:not(.ally) [class*="route"] span,
+body:not(.ally) [class*="map"] p,
+body:not(.ally) .contacts p,
+body:not(.ally) .contacts span {
+  color: #3D4846 !important;
+}
+
+body:not(.ally) [class*="license"] img,
+body:not(.ally) [class*="doc"] img,
+body:not(.ally) .licenses img {
+  background-color: #FFFFFF !important;
+  padding: 10px !important;
+  border: 1.5px solid #B6C7C2 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(19, 46, 42, 0.08) !important;
+  box-sizing: border-box !important;
+}
+/* =========================================================
+   ЕДИНЫЕ ИСПРАВЛЕННЫЕ СТИЛИ ДЛЯ ВЕРСИИ ДЛЯ СЛАБОВИДЯЩИХ
+   ========================================================= */
+
+/* 1. Выравнивание колонок первого экрана и блока «Оценка пациентов» */
+body.a11y .hero-grid,
+body.a11y .hero-inner {
+    display: grid !important;
+    grid-template-columns: 1.15fr 0.85fr !important;
+    gap: 28px !important;
+    align-items: stretch !important;
+}
+
+@media (max-width: 900px) {
+    body.a11y .hero-grid,
+    body.a11y .hero-inner {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+body.a11y .hero-content,
+body.a11y .hero-main,
+body.a11y .hero-side {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+body.a11y .rating-card {
+    margin-top: auto !important;
+}
+
+/* Убираем бирюзовую линию под пунктами меню */
+html body.a11y .header-nav a::after {
+    background: currentColor !important;
+    background-color: currentColor !important;
+}
+
+/* Исправляем шапку слабовидящих (.ally-bar / #a11yBar) во всех 3 темах */
+html body.a11y .ally-bar span,
+html body.a11y #a11yBar span {
+    color: currentColor !important;
+    -webkit-text-fill-color: currentColor !important;
+    background: transparent !important;
+}
+
+/* Кнопки шрифта (A-, A, A+) и «Скрыть фото» — Чёрная тема */
+html body.a11y:not(.scheme-white):not(.scheme-blue) .ally-bar button:not([data-scheme]),
+html body.a11y:not(.scheme-white):not(.scheme-blue) #a11yBar button:not([data-scheme]) {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    -webkit-text-fill-color: #ffff00 !important;
+    border: 1px solid #ffff00 !important;
+}
+html body.a11y:not(.scheme-white):not(.scheme-blue) .ally-bar button:not([data-scheme]).active,
+html body.a11y:not(.scheme-white):not(.scheme-blue) #a11yBar button:not([data-scheme]).active {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Кнопки шрифта (A-, A, A+) и «Скрыть фото» — Белая тема */
+html body.a11y.scheme-white .ally-bar button:not([data-scheme]),
+html body.a11y.scheme-white #a11yBar button:not([data-scheme]) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid #000000 !important;
+}
+html body.a11y.scheme-white .ally-bar button:not([data-scheme]).active,
+html body.a11y.scheme-white #a11yBar button:not([data-scheme]).active {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Кнопки шрифта (A-, A, A+) и «Скрыть фото» — Синяя тема */
+html body.a11y.scheme-blue .ally-bar button:not([data-scheme]),
+html body.a11y.scheme-blue #a11yBar button:not([data-scheme]) {
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+    -webkit-text-fill-color: #063462 !important;
+    border: 1px solid #063462 !important;
+}
+html body.a11y.scheme-blue .ally-bar button:not([data-scheme]).active,
+html body.a11y.scheme-blue #a11yBar button:not([data-scheme]).active {
+    background-color: #063462 !important;
+    color: #9dd1ff !important;
+    -webkit-text-fill-color: #9dd1ff !important;
+}
 
 
+/* 2. Шапка управления #a11yBar — фиксированный размер и чёткие кнопки */
+html body.a11y #a11yBar,
+html body.a11y #a11yBar * {
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+    zoom: 1 !important;
+    box-shadow: none !important;
+}
+
+html body.a11y #a11yBar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 10px 20px !important;
+}
+
+html body.a11y #a11yBar button {
+    padding: 6px 12px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-weight: 600 !important;
+}
+
+/* Кнопки выбора темы в шапке всегда сохраняют свой цвет */
+html body.a11y #a11yBar [data-scheme="black"],
+html body.a11y #a11yBar .scheme-black {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+html body.a11y #a11yBar [data-scheme="white"],
+html body.a11y #a11yBar .scheme-white {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+html body.a11y #a11yBar [data-scheme="blue"],
+html body.a11y #a11yBar .scheme-blue {
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+    border: 2px solid #063462 !important;
+}
+
+/* 3. ЧЁРНАЯ ТЕМА (по умолчанию при включении режима) */
+html body.a11y:not(.scheme-white):not(.scheme-blue),
+html body.ally:not(.scheme-white):not(.scheme-blue) *:not(#allyBar):not(#allyBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+    box-shadow: none !important;
+    outline-color: #ffff00 !important;
+}
+/* Яркий логотип в чёрной теме */
+html body.ally:not(.scheme-white):not(.scheme-blue) .header .logo img {
+    filter: invert(1) hue-rotate(180deg) brightness(1.8) !important;
+}
+
+/* Чёткие кнопки «Белый» и «Синий» в чёрной теме */
+html body.ally:not(.scheme-white):not(.scheme-blue) #allyBar button[data-scheme="white"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue) #allyBar button[data-scheme="blue"] {
+    background: #9dd1ff !important;
+    color: #063462 !important;
+    -webkit-text-fill-color: #063462 !important;
+    border: 2px solid #063462 !important;
+}
+
+html body.a11y:not(.scheme-white):not(.scheme-blue) #a11yBar {
+    background-color: #000000 !important;
+    border-bottom: 1px solid #ffff00 !important;
+}
+
+html body.a11y:not(.scheme-white):not(.scheme-blue) #a11yBar span {
+    color: #ffff00 !important;
+    background: transparent !important;
+}
+
+html body.a11y:not(.scheme-white):not(.scheme-blue) #a11yBar button:not([data-scheme]) {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border: 1px solid #ffff00 !important;
+}
+
+html body.a11y:not(.scheme-white):not(.scheme-blue) #a11yBar button:not([data-scheme]).active {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+/* 4. БЕЛАЯ ТЕМА */
+html body.a11y.scheme-white,
+html body.ally.scheme-white *:not(#allyBar):not(#allyBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+    outline-color: #000000 !important;
+}
+
+html body.a11y.scheme-white #a11yBar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #000000 !important;
+}
+
+html body.a11y.scheme-white #a11yBar span {
+    color: #000000 !important;
+    background: transparent !important;
+}
+
+html body.a11y.scheme-white #a11yBar button:not([data-scheme]) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+}
+
+html body.a11y.scheme-white #a11yBar button:not([data-scheme]).active {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* 5. СИНЯЯ ТЕМА */
+html body.a11y.scheme-blue,
+html body.ally.scheme-blue *:not(#allyBar):not(#allyBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+
+    background-color: #9dd1ff !important;
+    background-image: none !important;
+    color: #063462 !important;
+    border-color: #063462 !important;
+    box-shadow: none !important;
+    outline-color: #063462 !important;
+}
+
+html body.a11y.scheme-blue #a11yBar {
+    background-color: #9dd1ff !important;
+    border-bottom: 1px solid #063462 !important;
+}
+
+html body.a11y.scheme-blue #a11yBar span {
+    color: #063462 !important;
+    background: transparent !important;
+}
+
+html body.a11y.scheme-blue #a11yBar button:not([data-scheme]) {
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+    border: 1px solid #063462 !important;
+}
+
+html body.a11y.scheme-blue #a11yBar button:not([data-scheme]).active {
+    background-color: #063462 !important;
+    color: #9dd1ff !important;
+}
+
+/* 6. Убираем бирюзовую рамку и тень при фокусе у всех полей ввода */
+html body.a11y input:focus,
+html body.a11y select:focus,
+html body.a11y textarea:focus,
+html body.a11y #price-search:focus {
+    outline: 2px solid currentColor !important;
+    outline-offset: 1px !important;
+    box-shadow: none !important;
+}
+
+/* 7. Полупрозрачный фон вокруг модальных окон (убираем сплошной белый залив) */
+html body.a11y #bookingModal,
+html body.a11y #docModal,
+html body.a11y #serviceModal,
+html body.a11y #certModal,
+html body.a11y .modal-overlay,
+html body.a11y .service-modal,
+html body.a11y .cert-modal {
+    background: rgba(0, 0, 0, 0.75) !important;
+    background-color: rgba(0, 0, 0, 0.75) !important;
+}
+
+/* Само окно внутри модалки с чёткой рамкой */
+html body.a11y #bookingModal > div,
+html body.a11y #docModal > div,
+html body.a11y #serviceModal > div,
+html body.a11y .modal-overlay > div,
+html body.a11y .service-modal > div {
+    border: 2px solid currentColor !important;
+}
+
+/* 8. Убираем лишние внутренние рамки у обёрток и секций */
+html body.a11y .container,
+html body.a11y .hero-inner,
+html body.a11y .form-row,
+html body.a11y .form-group,
+html body.a11y .cf-group,
+html body.a11y .cert-modal-wrap,
+html body.a11y div:not([class*="card"]):not([class*="modal"]):not(#a11yBar) {
+    border-color: transparent !important;
+}
+
+/* Оставляем рамки только карточкам, кнопкам и полям ввода */
+html body.a11y button:not(#a11yBar button):not(.service-more-link),
+html body.a11y input,
+html body.a11y select,
+html body.a11y textarea,
+html body.a11y .btn,
+html body.a11y a[class*="btn"],
+html body.a11y .card,
+html body.a11y .dir-card,
+html body.a11y .rating-card,
+html body.a11y .schedule-card,
+html body.a11y .doctor-card,
+html body.a11y .review-card,
+html body.a11y .adv-card,
+html body.a11y .route-card,
+html body.a11y .chief-feedback-form {
+    border: 1px solid currentColor !important;
+}
+
+html body.a11y .cert-modal-wrap {
+    background: transparent !important;
+    border: none !important;
+}
+/* 1. Поднимаем блок «Оценка пациентов» обратно под кнопки на первом экране */
+html body.a11y .rating-card {
+    margin-top: 28px !important;
+    margin-bottom: 0 !important;
+}
+
+/* 2. Делаем фон вокруг ВСЕХ модальных окон полупрозрачным (чтобы сайт просвечивал) */
+html body.a11y [id*="Modal"],
+html body.a11y [id*="modal"],
+html body.a11y [class*="modal-overlay"],
+html body.a11y [class*="modal-backdrop"],
+html body.a11y .modal,
+html body.a11y .service-modal,
+html body.a11y .cert-modal {
+    background: rgba(0, 0, 0, 0.65) !important;
+    background-color: rgba(0, 0, 0, 0.65) !important;
+}
+/* Точный сброс размера шрифта на кнопке A (такой же, как при входе) */
+html:has(body.ally:not(.ally-font-sm):not(.ally-font-lg)) {
+    font-size: 16px !important;
+}
+html:has(body.ally.ally-font-sm) {
+    font-size: 14px !important;
+}
+html:has(body.ally.ally-font-lg) {
+    font-size: 20px !important;
+}
+
+body.ally,
+body.ally:not(.ally-font-sm):not(.ally-font-lg) {
+    zoom: 1 !important;
+    font-size: 1rem !important;
+}
+/* =========================================================
+   ИСПРАВЛЕНИЕ 3 БАГОВ: КНОПКА «ЧЁРНЫЙ», ФОН МОДАЛОК И ПЛАВНОСТЬ
+   ========================================================= */
+
+/* 1. Возвращаем жёлтую надпись «Чёрный» на кнопке выбора темы */
+html body.ally .ally-bar [data-scheme="dark"],
+html body.ally .ally-bar [data-scheme="black"],
+html body.a11y #a11yBar [data-scheme="dark"],
+html body.a11y #a11yBar [data-scheme="black"],
+html body.ally .ally-bar button:nth-of-type(4) {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    -webkit-text-fill-color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+/* 2. Прозрачное затемнение вокруг модалок (чтобы сайт оставался виден) */
+html body.ally .modal-overlay,
+html body.ally #bookingModal,
+html body.ally #docModal,
+html body.ally #serviceModal,
+html body.ally #certModal {
+    background: rgba(0, 0, 0, 0.72) !important;
+    background-color: rgba(0, 0, 0, 0.72) !important;
+}
+/* =========================================================
+   ВОССТАНОВЛЕНИЕ ВСЕХ 3 ТЕМ + КНОПКИ ПАНЕЛИ + БЕЗ ТРЯСКИ
+   ========================================================= */
+
+/* 1. Панель управления сверху — все кнопки чётко видны во всех темах */
+body.ally .ally-bar button,
+body.a11y #a11yBar button {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body.ally:not(.scheme-white):not(.scheme-blue) .ally-bar button:not(.scheme-white):not(.scheme-blue),
+body.ally:not(.scheme-white):not(.scheme-blue) #allyBar button:not(.scheme-white):not(.scheme-blue) {
+
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    -webkit-text-fill-color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.ally:not(.scheme-white):not(.scheme-blue) .ally-bar button.active,
+body.a11y:not(.scheme-white):not(.scheme-blue) #a11yBar button.active {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+body.ally .ally-bar [data-scheme="white"],
+body.ally .ally-bar [data-scheme="light"] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+body.ally .ally-bar [data-scheme="blue"] {
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+    -webkit-text-fill-color: #063462 !important;
+    border: 2px solid #063462 !important;
+}
+
+/* 2. ЧЁРНАЯ ТЕМА (работает и для .ally, и для .a11y) */
+body.ally:not(.scheme-white):not(.scheme-blue),
+body.a11y:not(.scheme-white):not(.scheme-blue),
+body.ally:not(.scheme-white):not(.scheme-blue) *:not(.ally-bar):not(.ally-bar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal),
+body.a11y:not(.scheme-white):not(.scheme-blue) *:not(#a11yBar):not(#a11yBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+    box-shadow: none !important;
+}
+
+/* 3. БЕЛАЯ ТЕМА */
+body.ally.scheme-white,
+body.a11y.scheme-white,
+body.ally.scheme-white *:not(.ally-bar):not(.ally-bar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal),
+body.a11y.scheme-white *:not(#a11yBar):not(#a11yBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+/* 4. СИНЯЯ ТЕМА */
+body.ally.scheme-blue,
+body.a11y.scheme-blue,
+body.ally.scheme-blue *:not(.ally-bar):not(.ally-bar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal),
+body.a11y.scheme-blue *:not(#a11yBar):not(#a11yBar *):not(img):not(iframe):not(.modal-overlay):not(.service-modal):not(.cert-modal) {
+    background-color: #9dd1ff !important;
+    background-image: none !important;
+    color: #063462 !important;
+    border-color: #063462 !important;
+    box-shadow: none !important;
+}
+
+/* 5. Полупрозрачный фон вокруг модальных окон */
+body.ally .modal-overlay,
+body.a11y .modal-overlay,
+body.ally .service-modal,
+body.ally .cert-modal {
+    background: rgba(0, 0, 0, 0.72) !important;
+    background-color: rgba(0, 0, 0, 0.72) !important;
+}
+
+/* 6. Убираем тряску страницы при открытии и закрытии окон */
+html {
+    overflow-y: scroll !important;
+}
+
+body {
+    overflow: visible !important;
+    padding-right: 0 !important;
+}
+/* Усиленный вес (перебивает строку 1611) для кнопок «Белый» и «Синий» */
+html body.ally:not(.scheme-white):not(.scheme-blue):not(.x):not(.y) div#allyBar button.ally-opt[data-scheme="white"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+html body.ally:not(.scheme-white):not(.scheme-blue):not(.x):not(.y) div#allyBar button.ally-opt[data-scheme="blue"] {
+    background: #9dd1ff !important;
+    color: #063462 !important;
+    -webkit-text-fill-color: #063462 !important;
+    border: 2px solid #063462 !important;
+}
+
+/* Делаем тёмный логотип светлым и читаемым на чёрном фоне */
+html body.ally:not(.scheme-white):not(.scheme-blue) .header img,
+html body.ally:not(.scheme-white):not(.scheme-blue) .header svg,
+html body.ally:not(.scheme-white):not(.scheme-blue) .logo img,
+html body.ally:not(.scheme-white):not(.scheme-blue) .logo svg {
+    filter: brightness(0) invert(1) !important;
+}
 
 
 
